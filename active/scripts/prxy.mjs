@@ -30,7 +30,7 @@ export async function getUV(input) {
   let url = search(input, "https://html.duckduckgo.com/html?t=h_&q=%s");
 
   // Replace with your own wss:// URL if self-hosting Wisp
-  let wispUrl = "wss://wisp.rhw.one/";
+  let wispUrl = "wss://didactic-disco-g4j567566gvrfprx-8080.app.github.dev";
 
   if ((await connection.getTransport()) !== "/active/prxy/epoxy/index.mjs") {
     await connection.setTransport("/active/prxy/epoxy/index.mjs", [
