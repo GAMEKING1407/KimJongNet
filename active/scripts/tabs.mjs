@@ -75,7 +75,7 @@ abcOption.onclick = () => {
 };
 
 gitOption.onclick = () => {
-  window.open("https://github.com/rhenryw/UV-Static-2.0", "_blank");
+  window.open("https://github.com/GAMEKING1407/KimJongNet", "_blank");
 };
 
 urlForm.onsubmit = async (e) => {
