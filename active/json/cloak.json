@@ -13,5 +13,10 @@
         "icon" : "classroom.svg",
         "name": "Google Classroom",
         "title": "Home - Classroom"
+    },
+    {
+        "icon" : "newtab.png",
+        "name": "New Tab",
+        "title": "New Tab"
     }
 ]
