@@ -393,3 +393,13 @@ header #tab-list .tab-item:hover .close-icon {
     width: 0;
     height: 0;
 }
+
+#kim_img {
+    border-radius: 20px;
+    width: 10px;
+    height: 10px
+}
+
+#kim_img:hover {
+    transform: scale(1.1);
+}
