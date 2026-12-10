@@ -32,8 +32,7 @@
         <p>If you're the administrator of <b id="uvHostname"></b>, try:</p>
         <ul>
         <li>Restarting your server</li>
-        <li>Updating Ultraviolet</li>
-        <li>Troubleshooting the error on the <a href="https://github.com/titaniumnetwork-dev/Ultraviolet" target="_blank">GitHub repository</a></li>
+        <li>Kim crashed<li>
         </ul>
         <button id="reload">Reload</button>
         <hr />
