@@ -8,5 +8,10 @@
         "icon" : "macgraw.png",
         "name": "Macgraw Hill",
         "title": "My Classes"
+    },
+    {
+        "icon" : "classroom.svg",
+        "name": "Google Classroom",
+        "title": "Home - Classroom"
     }
 ]
