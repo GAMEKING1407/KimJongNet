@@ -8,3 +8,7 @@
 #kim_img:hover {
     transform: scale(1.4);
 }
+
+.cloak-img {
+    width: 20px;
+}
