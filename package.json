@@ -1,0 +1,24 @@
+{
+  "name": "kimjongnet",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GAMEKING1407/KimJongNet.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/GAMEKING1407/KimJongNet/issues"
+  },
+  "homepage": "https://github.com/GAMEKING1407/KimJongNet#readme",
+  "dependencies": {
+    "@mercuryworkshop/wisp-js": "^0.5.4"
+  }
+}
