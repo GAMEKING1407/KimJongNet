@@ -26,16 +26,14 @@ export async function getUV(input) {
     throw err;
   }
 
+  // Uses DuckDuckGo HTML version (you can also use "https://duckduckgo.com" for the full JS version)
   let url = search(input, "https://html.duckduckgo.com/html?t=h_&q=%s");
 
+  // Replace with your own wss:// URL if self-hosting Wisp
   let wispUrl = "wss://wisp.rhw.one/";
+
   if ((await connection.getTransport()) !== "/active/prxy/epoxy/index.mjs") {
     await connection.setTransport("/active/prxy/epoxy/index.mjs", [
-      { wisp: wispUrl },
-    ]);
-  }
-  if ((await connection.getTransport()) !== "/activeprxy/libcurl/libcurl.mjs") {
-    await connection.setTransport("/active/prxy/libcurl/libcurl.mjs", [
       { wisp: wispUrl },
     ]);
   }
