@@ -1,0 +1,10 @@
+
+#kim_img {
+    border-radius: 100%;
+    width: 100px;
+    transition: .2s;
+}
+
+#kim_img:hover {
+    transform: scale(1.4);
+}
