@@ -15,9 +15,9 @@
         "title": "Home - Classroom"
     },
     {
-        "icon" : "newtab.png",
-        "name": "New Tab",
-        "title": "New Tab"
+        "icon" : "google.ico",
+        "name": "Google",
+        "title": "Google"
     },
     {
         "icon" : "scratch.ico",
@@ -33,5 +33,10 @@
         "icon" : "GitHub.ico",
         "name": "Github",
         "title": "Feed"
+    },
+    {
+        "icon" : "gmail.ico",
+        "name": "Gmail",
+        "title": "Gmail"
     }
 ]
