@@ -150,3 +150,11 @@ input:focus-visible {
     background: #ffffff20;
     margin: 12px 0;
 }
+
+#scroll-far-text {
+    position: absolute;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    font-size: 48px;
+    color: #555555;
+    margin-top: 4000px;
+}
