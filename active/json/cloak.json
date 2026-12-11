@@ -28,5 +28,10 @@
         "icon" : "drive.ico",
         "name": "Google Drive",
         "title": "Home - Google Drive"
+    },
+    {
+        "icon" : "GitHub.ico",
+        "name": "Github",
+        "title": "Feed"
     }
 ]
