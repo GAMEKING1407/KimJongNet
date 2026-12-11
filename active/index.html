@@ -5,19 +5,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    
     <title>KimJongNet</title>
-
+    
     <meta name="theme-color" content="#171717">
     <meta name="description" content="A lightweight web browser.">
-
+    
     <link rel="icon" type="image/png" href="assets/kim.png">
-
+    
     <!-- Styles -->
     <link rel="stylesheet" href="style/global.css">
     <link rel="stylesheet" href="style/browser.css">
     <link rel="stylesheet" href="style/style.css">
-
+    
     <!-- Games panel styling -->
     <style>
         #games-panel {
@@ -29,57 +29,57 @@
             max-height: 420px;
             overflow-y: auto;
             box-sizing: border-box;
-
+            
             background: #171717;
             color: white;
             border: 1px solid #333;
             border-radius: 13px;
             padding: 16px;
-
+            
             z-index: 99999;
-
+            
             display: block;
             visibility: hidden;
             opacity: 0;
             pointer-events: none;
-
+            
             transform: translateY(-8px) scale(0.97);
             transform-origin: top right;
-
+            
             transition:
-                opacity 160ms ease,
-                transform 160ms ease,
-                visibility 160ms ease;
-
+            opacity 160ms ease,
+            transform 160ms ease,
+            visibility 160ms ease;
+            
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
         }
-
+        
         #games-panel.active {
             visibility: visible;
             opacity: 1;
             pointer-events: auto;
             transform: translateY(0) scale(1);
         }
-
+        
         .games-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 15px;
         }
-
+        
         .games-header h2 {
             font-size: 19px;
             margin: 0;
         }
-
+        
         .games-header p {
             font-size: 10px;
             letter-spacing: 1.5px;
             opacity: 0.5;
             margin: 5px 0 0;
         }
-
+        
         #close-games {
             background: transparent;
             border: none;
@@ -88,13 +88,13 @@
             cursor: pointer;
             padding: 2px 7px;
         }
-
+        
         #games-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
-
+        
         .game-item {
             display: flex;
             align-items: center;
@@ -102,67 +102,67 @@
             width: 100%;
             box-sizing: border-box;
             padding: 12px;
-
+            
             border: 1px solid #333;
             border-radius: 8px;
-
+            
             background: #222;
             color: white;
-
+            
             font-family: inherit;
             font-size: 13px;
             cursor: pointer;
-
+            
             transition:
-                background 150ms ease,
-                border-color 150ms ease;
+            background 150ms ease,
+            border-color 150ms ease;
         }
-
+        
         .game-item:hover {
             background: #303030;
             border-color: #666;
         }
-
+        
         .game-item ion-icon {
             font-size: 20px;
             color: #aaa;
         }
-
+        
         .games-message {
             font-size: 12px;
             opacity: 0.6;
             text-align: center;
             padding: 18px 5px;
         }
-
+        
         #games-launcher {
             cursor: pointer;
         }
     </style>
-
+    
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    
     <!-- VanJS -->
     <script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.5.2.nomodule.min.js"></script>
-
+    
     <!-- Ionicons -->
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-
+    
     <!-- Ultraviolet -->
     <script src="uv/uv.bundle.js" defer></script>
     <script src="uv/uv.config.js" defer></script>
-
+    
     <!-- Browser scripts -->
     <script src="scripts/lstimer.js" defer></script>
     <script src="scripts/tabs.mjs" type="module"></script>
 </head>
 
 <body>
-
+    
     <!-- Small screen warning -->
     <div id="small-screen-overlay">
         <div>
@@ -171,636 +171,622 @@
             <p>Please use a larger screen.</p>
         </div>
     </div>
-
+    
     <!-- Main browser content -->
     <div id="nav"></div>
     <div id="main-content"></div>
     <div id="tab-view"></div>
-
+    
     <!-- Browser sidebar -->
     <div class="sidebar-container">
-
+        
         <header>
-
+            
             <!-- Browser identity -->
             <div class="page-data">
-
+                
                 <img id="kim_img" src="assets/kim.png" alt="Browser logo">
-
+                
                 <!-- Browser controls -->
                 <div id="controls">
-
+                    
                     <button type="button" id="home-btn"
-                        aria-label="Home"
-                        title="Home"
-                        onclick="window.location.href='/'">
-                        <ion-icon name="home-outline"></ion-icon>
-                    </button>
-
-                    <button type="button" id="page-back"
-                        aria-label="Back"
-                        title="Back">
-                        <ion-icon name="arrow-back-outline"></ion-icon>
-                    </button>
-
-                    <button type="button" id="page-forward"
-                        aria-label="Forward"
-                        title="Forward">
-                        <ion-icon name="arrow-forward-outline"></ion-icon>
-                    </button>
-
-                    <button type="button" id="page-refresh"
-                        aria-label="Refresh"
-                        title="Refresh">
-                        <ion-icon name="refresh-outline"></ion-icon>
-                    </button>
-
-                    <!-- Menu button -->
-                    <button type="button" id="options-btn"
-                        aria-label="Open menu"
-                        aria-expanded="false"
-                        aria-controls="menu-overlay"
-                        title="Menu">
-                        <ion-icon name="menu-outline"></ion-icon>
-                    </button>
-
-                    <!-- Games button -->
-                    <button type="button" id="games-launcher"
-                        aria-label="Open Games"
-                        aria-expanded="false"
-                        aria-controls="games-panel"
-                        title="Games">
-
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            width="26"
-                            height="26"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <path d="M6 11h4"/>
-                            <path d="M8 9v4"/>
-                            <path d="M15 10h.01"/>
-                            <path d="M18 12h.01"/>
-                            <path d="M6.5 6h11a4.5 4.5 0 0 1 4.4 5.4l-1.1 5.1a2.5 2.5 0 0 1-4.1 1.3l-2.2-1.8H9.5l-2.2 1.8a2.5 2.5 0 0 1-4.1-1.3l-1.1-5.1A4.5 4.5 0 0 1 6.5 6Z"/>
-                        </svg>
-                    </button>
-
-                </div>
-            </div>
-
-            <!-- Address bar -->
-            <form id="url-form" autocomplete="off">
-
-                <ion-icon name="search-outline"></ion-icon>
-
-                <input
-                    type="text"
-                    id="url-input"
-                    placeholder="Search or enter URL"
-                    autocomplete="off"
-                    autocorrect="off"
-                    spellcheck="false"
-                    aria-label="Search or enter URL">
-
-            </form>
-
-            <!-- New tab -->
-            <button type="button" id="new-tab" class="hover-focus2">
-                <ion-icon name="add-outline"></ion-icon>
-                <span>New Tab</span>
+                    aria-label="Home"
+                    title="Home"
+                    onclick="window.location.href='/'">
+                    <ion-icon name="home-outline"></ion-icon>
+                </button>
+                
+                <button type="button" id="page-back"
+                aria-label="Back"
+                title="Back">
+                <ion-icon name="arrow-back-outline"></ion-icon>
             </button>
-
-        </header>
-
-        <!-- Tabs -->
-        <div id="tab-list"></div>
-
-    </div>
-
-    <!-- Menu -->
-    <div id="menu-overlay" aria-hidden="true">
-
-        <div class="menu-heading">Browser</div>
-
-        <div class="option" id="devtools-option">
-            <ion-icon name="code-slash-outline"></ion-icon>
-            Developer Tools
-        </div>
-
-        <div class="option" id="abc-option">
-            <ion-icon name="open-outline"></ion-icon>
-            Open in about:blank
-        </div>
-
-        <div class="option" id="git-option">
-            <ion-icon name="logo-github"></ion-icon>
-            GitHub
-        </div>
-
-        <div class="menu-divider"></div>
-
-        <div class="menu-heading">Tab cloaking</div>
-
-        <p style="font-size: 12px; opacity: .6; padding: 0 8px;">
-            Change the browser's displayed title and favicon.
-        </p>
-
-        <div id="cloaking"></div>
-
-        <div class="menu-divider"></div>
-
-        <div class="option" id="reset-cloak">
-            <ion-icon name="refresh-outline"></ion-icon>
-            Reset cloaking
-        </div>
-
-    </div>
-
-    <!-- Games panel -->
-    <div id="games-panel" aria-hidden="true">
-
-        <div class="games-header">
-            <div>
-                <h2>Games</h2>
-            </div>
-
-            <button type="button" id="close-games"
-                aria-label="Close games">&times;</button>
-        </div>
-
-        <div id="games-list">
-            <p class="games-message">Click the gamepad to load games.</p>
-        </div>
-
-    </div>
-
-    <marquee scrollamount="12" direction="right">
-        welcome to kimjongnet pls dont block this mr admin
-    </marquee>
-
-    <marquee scrollamount="24">
-        put this together in like 25 mins
-    </marquee>
-
-    <marquee scrollamount="6" direction="right">
-        dont use fern
-    </marquee>
-
-    <marquee scrollamount="9">
-        nah im joking- lets hope
-        <a href="https://github.com/x8rr" target="_blank" rel="noopener noreferrer">x8rr</a>
-        sees this
-    </marquee>
-
-    <p style="margin-top: 100px;">nothing down here bro</p>
-    <p style="margin-top: 1000px;">seriously stop scrolling</p>
-    <p style="margin-top: 1000px;">you're wasting your scroll wheel</p>
-    <p style="margin-top: 1000px;">whyd you scroll this far</p>
-
-    <br>
-
-    <button onclick="alert('congrats you wasted 12 seconds of your life')">
-        claim free nitro
+            
+            <button type="button" id="page-forward"
+            aria-label="Forward"
+            title="Forward">
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+        
+        <button type="button" id="page-refresh"
+        aria-label="Refresh"
+        title="Refresh">
+        <ion-icon name="refresh-outline"></ion-icon>
     </button>
+    
+    <!-- Menu button -->
+    <button type="button" id="options-btn"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="menu-overlay"
+    title="Menu">
+    <ion-icon name="menu-outline"></ion-icon>
+</button>
 
-    <script type="module">
+<!-- Games button -->
+<button type="button" id="games-launcher"
+aria-label="Open Games"
+aria-expanded="false"
+aria-controls="games-panel"
+title="Games">
 
-        import cloakOptions from './json/cloak.json'
-            with { type: 'json' };
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" id="svgrepo-544614"><path d="M353.28 292.224c-8.192 2.304-14.208 6.272-21.12 13.952-10.368 11.52-9.728-3.968-9.344 209.152l0.384 189.312 2.816 5.12c8.704 16.128 28.544 26.112 45.056 22.528 9.216-1.92 9.856-2.304 69.888-37.76 56.832-33.664 124.16-73.472 159.36-94.208 11.648-6.784 33.792-19.968 49.28-29.056 15.488-9.216 31.488-18.56 35.584-20.864 9.344-5.248 17.664-13.568 21.632-21.376 2.432-4.992 2.944-8.192 2.944-17.024 0-9.344-0.512-11.776-3.456-17.28-1.92-3.584-4.992-8.192-7.04-10.368-2.048-2.176-16.384-11.52-31.872-20.608-15.36-9.216-62.848-37.248-105.472-62.464-42.624-25.216-99.328-58.752-126.08-74.624-26.752-15.872-51.584-30.208-55.168-31.872-8.064-3.584-19.712-4.736-27.392-2.56z"/></symbol></svg>
+<svg aria-hidden="true"><use href="#svgrepo-544614" /></svg>
+</button>
 
-        // ------------------------------
-        // MENU
-        // ------------------------------
+</div>
+</div>
 
-        const optionsBtn = document.getElementById("options-btn");
-        const overlay = document.getElementById("menu-overlay");
+<!-- Address bar -->
+<form id="url-form" autocomplete="off">
+    
+    <ion-icon name="search-outline"></ion-icon>
+    
+    <input
+    type="text"
+    id="url-input"
+    placeholder="Search or enter URL"
+    autocomplete="off"
+    autocorrect="off"
+    spellcheck="false"
+    aria-label="Search or enter URL">
+    
+</form>
 
-        function closeMenu() {
-            overlay.classList.remove("active");
-            overlay.setAttribute("aria-hidden", "true");
-            optionsBtn.setAttribute("aria-expanded", "false");
+<!-- New tab -->
+<button type="button" id="new-tab" class="hover-focus2">
+    <ion-icon name="add-outline"></ion-icon>
+    <span>New Tab</span>
+</button>
+
+</header>
+
+<!-- Tabs -->
+<div id="tab-list"></div>
+
+</div>
+
+<!-- Menu -->
+<div id="menu-overlay" aria-hidden="true">
+    
+    <div class="menu-heading">Browser</div>
+    
+    <div class="option" id="devtools-option">
+        <ion-icon name="code-slash-outline"></ion-icon>
+        Developer Tools
+    </div>
+    
+    <div class="option" id="abc-option">
+        <ion-icon name="open-outline"></ion-icon>
+        Open in about:blank
+    </div>
+    
+    <div class="option" id="git-option">
+        <ion-icon name="logo-github"></ion-icon>
+        GitHub
+    </div>
+    
+    <div class="menu-divider"></div>
+    
+    <div class="menu-heading">Tab cloaking</div>
+    
+    <p style="font-size: 12px; opacity: .6; padding: 0 8px;">
+        Change the browser's displayed title and favicon.
+    </p>
+    
+    <div id="cloaking"></div>
+    
+    <div class="menu-divider"></div>
+    
+    <div class="option" id="reset-cloak">
+        <ion-icon name="refresh-outline"></ion-icon>
+        Reset cloaking
+    </div>
+    
+</div>
+
+<!-- Games panel -->
+<div id="games-panel" aria-hidden="true">
+    
+    <div class="games-header">
+        <div>
+            <h2>Games</h2>
+        </div>
+        
+        <button type="button" id="close-games"
+        aria-label="Close games">&times;</button>
+    </div>
+    
+    <div id="games-list">
+        <p class="games-message">Click the gamepad to load games.</p>
+    </div>
+    
+</div>
+
+<marquee scrollamount="12" direction="right">
+    welcome to kimjongnet pls dont block this mr admin
+</marquee>
+
+<marquee scrollamount="24">
+    put this together in like 25 mins
+</marquee>
+
+<marquee scrollamount="6" direction="right">
+    dont use fern
+</marquee>
+
+<marquee scrollamount="9">
+    nah im joking- lets hope
+    <a href="https://github.com/x8rr" target="_blank" rel="noopener noreferrer">x8rr</a>
+    sees this
+</marquee>
+
+<p style="margin-top: 100px;">nothing down here bro</p>
+<p style="margin-top: 1000px;">seriously stop scrolling</p>
+<p style="margin-top: 1000px;">you're wasting your scroll wheel</p>
+<p style="margin-top: 1000px;">whyd you scroll this far</p>
+
+<br>
+
+<button onclick="alert('congrats you wasted 12 seconds of your life')">
+    claim free nitro
+</button>
+
+<script type="module">
+    
+    import cloakOptions from './json/cloak.json'
+    with { type: 'json' };
+    
+    // ------------------------------
+    // MENU
+    // ------------------------------
+    
+    const optionsBtn = document.getElementById("options-btn");
+    const overlay = document.getElementById("menu-overlay");
+    
+    function closeMenu() {
+        overlay.classList.remove("active");
+        overlay.setAttribute("aria-hidden", "true");
+        optionsBtn.setAttribute("aria-expanded", "false");
+    }
+    
+    function toggleMenu() {
+        const isOpen = overlay.classList.toggle("active");
+        
+        overlay.setAttribute("aria-hidden", String(!isOpen));
+        optionsBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+    
+    optionsBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        
+        closeGamesPanel();
+        toggleMenu();
+    });
+    
+    overlay.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
+    
+    // ------------------------------
+    // CLOAKING
+    // ------------------------------
+    
+    const CLOAK_KEY = "kim-cloak";
+    const cloakSect = document.getElementById("cloaking");
+    
+    const defaultTitle = "KimJongNet";
+    const defaultIcon = "assets/kim.png";
+    
+    function setCloak(iconUrl, name) {
+        
+        let link = document.querySelector("link[rel~='icon']");
+        
+        if (!link) {
+            link = document.createElement("link");
+            link.rel = "icon";
+            document.head.appendChild(link);
         }
-
-        function toggleMenu() {
-            const isOpen = overlay.classList.toggle("active");
-
-            overlay.setAttribute("aria-hidden", String(!isOpen));
-            optionsBtn.setAttribute("aria-expanded", String(isOpen));
-        }
-
-        optionsBtn.addEventListener("click", (event) => {
-            event.stopPropagation();
-
-            closeGamesPanel();
-            toggleMenu();
+        
+        link.type = "image/png";
+        link.href = iconUrl;
+        
+        document.title = name;
+    }
+    
+    function updateSelected(selectedButton) {
+        
+        document.querySelectorAll(".cloak-option").forEach(btn => {
+            
+            const selected = btn === selectedButton;
+            
+            btn.classList.toggle("selected", selected);
+            btn.setAttribute("aria-pressed", String(selected));
+            
         });
-
-        overlay.addEventListener("click", (event) => {
-            event.stopPropagation();
+        
+    }
+    
+    function saveCloak(option, button) {
+        
+        localStorage.setItem(
+        CLOAK_KEY,
+        JSON.stringify({
+            icon: option.icon,
+            name: option.name ?? option.title
+        })
+        );
+        
+        setCloak(
+        `assets/${option.icon}`,
+        option.title ?? option.name
+        );
+        
+        updateSelected(button);
+    }
+    
+    // Create cloak buttons
+    cloakOptions.forEach(option => {
+        
+        const name = option.name ?? option.title;
+        
+        if (!option.icon || !name) return;
+        
+        const btn = document.createElement("button");
+        
+        btn.type = "button";
+        btn.className = "cloak-option";
+        
+        btn.setAttribute("aria-label", `Use ${name} cloak`);
+        btn.setAttribute("aria-pressed", "false");
+        
+        const img = document.createElement("img");
+        img.className = "cloak-img";
+        img.src = `assets/${option.icon}`;
+        img.alt = "";
+        
+        const label = document.createElement("span");
+        label.textContent = name;
+        
+        btn.append(img, label);
+        
+        btn.addEventListener("click", () => {
+            saveCloak(option, btn);
         });
-
-        // ------------------------------
-        // CLOAKING
-        // ------------------------------
-
-        const CLOAK_KEY = "kim-cloak";
-        const cloakSect = document.getElementById("cloaking");
-
-        const defaultTitle = "KimJongNet";
-        const defaultIcon = "assets/kim.png";
-
-        function setCloak(iconUrl, name) {
-
-            let link = document.querySelector("link[rel~='icon']");
-
-            if (!link) {
-                link = document.createElement("link");
-                link.rel = "icon";
-                document.head.appendChild(link);
-            }
-
-            link.type = "image/png";
-            link.href = iconUrl;
-
-            document.title = name;
-        }
-
-        function updateSelected(selectedButton) {
-
-            document.querySelectorAll(".cloak-option").forEach(btn => {
-
-                const selected = btn === selectedButton;
-
-                btn.classList.toggle("selected", selected);
-                btn.setAttribute("aria-pressed", String(selected));
-
-            });
-
-        }
-
-        function saveCloak(option, button) {
-
-            localStorage.setItem(
-                CLOAK_KEY,
-                JSON.stringify({
-                    icon: option.icon,
-                    name: option.name ?? option.title
-                })
-            );
-
-            setCloak(
-                `assets/${option.icon}`,
-                option.title ?? option.name
-            );
-
-            updateSelected(button);
-        }
-
-        // Create cloak buttons
-        cloakOptions.forEach(option => {
-
-            const name = option.name ?? option.title;
-
-            if (!option.icon || !name) return;
-
-            const btn = document.createElement("button");
-
-            btn.type = "button";
-            btn.className = "cloak-option";
-
-            btn.setAttribute("aria-label", `Use ${name} cloak`);
-            btn.setAttribute("aria-pressed", "false");
-
-            const img = document.createElement("img");
-            img.className = "cloak-img";
-            img.src = `assets/${option.icon}`;
-            img.alt = "";
-
-            const label = document.createElement("span");
-            label.textContent = name;
-
-            btn.append(img, label);
-
-            btn.addEventListener("click", () => {
-                saveCloak(option, btn);
-            });
-
-            cloakSect.appendChild(btn);
-
-        });
-
-        // Restore saved cloak
-        function restoreCloak() {
-
-            const saved = localStorage.getItem(CLOAK_KEY);
-
-            if (!saved) return;
-
-            try {
-
-                const data = JSON.parse(saved);
-
-                const validOption = cloakOptions.find(option => {
-
-                    const name = option.name ?? option.title;
-
-                    return (
-                        option.icon === data.icon &&
-                        name === data.name
-                    );
-
-                });
-
-                if (!validOption) {
-                    localStorage.removeItem(CLOAK_KEY);
-                    return;
-                }
-
-                setCloak(
-                    `assets/${validOption.icon}`,
-                    validOption.name ?? validOption.title
+        
+        cloakSect.appendChild(btn);
+        
+    });
+    
+    // Restore saved cloak
+    function restoreCloak() {
+        
+        const saved = localStorage.getItem(CLOAK_KEY);
+        
+        if (!saved) return;
+        
+        try {
+            
+            const data = JSON.parse(saved);
+            
+            const validOption = cloakOptions.find(option => {
+                
+                const name = option.name ?? option.title;
+                
+                return (
+                option.icon === data.icon &&
+                name === data.name
                 );
-
-                const button = [...cloakSect.children].find(btn =>
-                    btn.querySelector("span")?.textContent ===
-                    (validOption.name ?? validOption.title)
-                );
-
-                if (button) updateSelected(button);
-
-            } catch (error) {
-
-                console.error("Could not restore cloak:", error);
+                
+            });
+            
+            if (!validOption) {
                 localStorage.removeItem(CLOAK_KEY);
-
-            }
-
-        }
-
-        restoreCloak();
-
-        // Reset cloak
-        document.getElementById("reset-cloak")
-            .addEventListener("click", () => {
-
-                localStorage.removeItem(CLOAK_KEY);
-
-                setCloak(defaultIcon, defaultTitle);
-
-                updateSelected(null);
-
-            });
-
-        // ------------------------------
-        // GAMES
-        // ------------------------------
-
-        const gamesLauncher = document.getElementById("games-launcher");
-        const gamesPanel = document.getElementById("games-panel");
-        const closeGames = document.getElementById("close-games");
-        const gamesList = document.getElementById("games-list");
-
-        let gamesLoaded = false;
-        let loadingGames = false;
-
-        function closeGamesPanel() {
-
-            gamesPanel.classList.remove("active");
-            gamesPanel.setAttribute("aria-hidden", "true");
-
-            gamesLauncher.setAttribute("aria-expanded", "false");
-
-        }
-
-        // Position panel beneath the gamepad
-        function positionGamesPanel() {
-
-            const buttonRect = gamesLauncher.getBoundingClientRect();
-
-            const panelWidth = gamesPanel.offsetWidth;
-            const panelHeight = Math.min(
-                gamesPanel.scrollHeight,
-                420
-            );
-
-            const left = Math.max(
-                12,
-                Math.min(
-                    buttonRect.right - panelWidth,
-                    window.innerWidth - panelWidth - 12
-                )
-            );
-
-            let top = buttonRect.bottom + 10;
-
-            // If there isn't enough room below, open above.
-            if (top + panelHeight > window.innerHeight - 12) {
-                top = buttonRect.top - panelHeight - 10;
-            }
-
-            top = Math.max(
-                12,
-                Math.min(top, window.innerHeight - panelHeight - 12)
-            );
-
-            gamesPanel.style.left = `${left}px`;
-            gamesPanel.style.top = `${top}px`;
-        }
-
-        // Load games from JSON
-        async function loadGames() {
-
-            if (gamesLoaded || loadingGames) return;
-
-            loadingGames = true;
-
-            gamesList.innerHTML =
-                '<p class="games-message">Loading games...</p>';
-
-            try {
-
-                const response = await fetch("./json/games.json", {
-                    cache: "no-store"
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
-
-                const games = await response.json();
-
-                if (!Array.isArray(games)) {
-                    throw new Error("Invalid games.json format");
-                }
-
-                gamesList.replaceChildren();
-
-                const validGames = games.filter(game =>
-                    game &&
-                    typeof game.name === "string" &&
-                    typeof game.url === "string"
-                );
-
-                if (validGames.length === 0) {
-
-                    gamesList.innerHTML =
-                        '<p class="games-message">No games available.</p>';
-
-                    gamesLoaded = true;
-                    return;
-                }
-
-                validGames.forEach(game => {
-
-                    const button = document.createElement("button");
-
-                    button.type = "button";
-                    button.className = "game-item";
-
-                    const name = document.createElement("span");
-                    name.textContent = game.name;
-
-                    const icon = document.createElement("ion-icon");
-                    icon.setAttribute("name", "play-circle-outline");
-
-                    button.append(name, icon);
-
-                    button.addEventListener("click", () => {
-
-                        try {
-
-                            const url = new URL(game.url);
-
-                            if (!["http:", "https:"].includes(url.protocol)) {
-                                throw new Error("Unsupported URL protocol");
-                            }
-
-                            const urlInput = document.getElementById("url-input");
-                            const urlForm = document.getElementById("url-form");
-
-                            urlInput.value = url.href;
-
-                            // Use the existing browser navigation handler.
-                            urlForm.requestSubmit();
-
-                            closeGamesPanel();
-
-                        } catch (error) {
-
-                            console.error("Could not open game:", error);
-                            alert("Could not open this game.");
-
-                        }
-
-                    });
-
-                    gamesList.appendChild(button);
-
-                });
-
-                gamesLoaded = true;
-
-            } catch (error) {
-
-                console.error("Could not load games:", error);
-
-                gamesList.innerHTML =
-                    '<p class="games-message">Could not load games.json. Check the file path and server.</p>';
-
-            } finally {
-
-                loadingGames = false;
-
-            }
-
-        }
-
-        // Open and close Games panel
-        gamesLauncher.addEventListener("click", async (event) => {
-
-            event.stopPropagation();
-
-            closeMenu();
-
-            if (gamesPanel.classList.contains("active")) {
-                closeGamesPanel();
                 return;
             }
-
-            // Show loading state at the gamepad's position.
-            gamesPanel.classList.add("active");
-            gamesPanel.setAttribute("aria-hidden", "false");
-
-            gamesLauncher.setAttribute("aria-expanded", "true");
-
-            positionGamesPanel();
-
-            await loadGames();
-
-            // Recalculate after the games have loaded.
-            if (gamesPanel.classList.contains("active")) {
-                positionGamesPanel();
+            
+            setCloak(
+            `assets/${validOption.icon}`,
+            validOption.name ?? validOption.title
+            );
+            
+            const button = [...cloakSect.children].find(btn =>
+            btn.querySelector("span")?.textContent ===
+            (validOption.name ?? validOption.title)
+            );
+            
+            if (button) updateSelected(button);
+            
+        } catch (error) {
+            
+            console.error("Could not restore cloak:", error);
+            localStorage.removeItem(CLOAK_KEY);
+            
+        }
+        
+    }
+    
+    restoreCloak();
+    
+    // Reset cloak
+    document.getElementById("reset-cloak")
+    .addEventListener("click", () => {
+        
+        localStorage.removeItem(CLOAK_KEY);
+        
+        setCloak(defaultIcon, defaultTitle);
+        
+        updateSelected(null);
+        
+    });
+    
+    // ------------------------------
+    // GAMES
+    // ------------------------------
+    
+    const gamesLauncher = document.getElementById("games-launcher");
+    const gamesPanel = document.getElementById("games-panel");
+    const closeGames = document.getElementById("close-games");
+    const gamesList = document.getElementById("games-list");
+    
+    let gamesLoaded = false;
+    let loadingGames = false;
+    
+    function closeGamesPanel() {
+        
+        gamesPanel.classList.remove("active");
+        gamesPanel.setAttribute("aria-hidden", "true");
+        
+        gamesLauncher.setAttribute("aria-expanded", "false");
+        
+    }
+    
+    // Position panel beneath the gamepad
+    function positionGamesPanel() {
+        
+        const buttonRect = gamesLauncher.getBoundingClientRect();
+        
+        const panelWidth = gamesPanel.offsetWidth;
+        const panelHeight = Math.min(
+        gamesPanel.scrollHeight,
+        420
+        );
+        
+        const left = Math.max(
+        12,
+        Math.min(
+        buttonRect.right - panelWidth,
+        window.innerWidth - panelWidth - 12
+        )
+        );
+        
+        let top = buttonRect.bottom + 10;
+        
+        // If there isn't enough room below, open above.
+        if (top + panelHeight > window.innerHeight - 12) {
+            top = buttonRect.top - panelHeight - 10;
+        }
+        
+        top = Math.max(
+        12,
+        Math.min(top, window.innerHeight - panelHeight - 12)
+        );
+        
+        gamesPanel.style.left = `${left}px`;
+        gamesPanel.style.top = `${top}px`;
+    }
+    
+    // Load games from JSON
+    async function loadGames() {
+        
+        if (gamesLoaded || loadingGames) return;
+        
+        loadingGames = true;
+        
+        gamesList.innerHTML =
+        '<p class="games-message">Loading games...</p>';
+        
+        try {
+            
+            const response = await fetch("./json/games.json", {
+                cache: "no-store"
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
             }
-
-        });
-
-        closeGames.addEventListener("click", (event) => {
-            event.stopPropagation();
+            
+            const games = await response.json();
+            
+            if (!Array.isArray(games)) {
+                throw new Error("Invalid games.json format");
+            }
+            
+            gamesList.replaceChildren();
+            
+            const validGames = games.filter(game =>
+            game &&
+            typeof game.name === "string" &&
+            typeof game.url === "string"
+            );
+            
+            if (validGames.length === 0) {
+                
+                gamesList.innerHTML =
+                '<p class="games-message">No games available.</p>';
+                
+                gamesLoaded = true;
+                return;
+            }
+            
+            validGames.forEach(game => {
+                
+                const button = document.createElement("button");
+                
+                button.type = "button";
+                button.className = "game-item";
+                
+                const name = document.createElement("span");
+                name.textContent = game.name;
+                
+                const icon = document.createElement("ion-icon");
+                icon.setAttribute("name", "play-circle-outline");
+                
+                button.append(name, icon);
+                
+                button.addEventListener("click", () => {
+                    
+                    try {
+                        
+                        const url = new URL(game.url);
+                        
+                        if (!["http:", "https:"].includes(url.protocol)) {
+                            throw new Error("Unsupported URL protocol");
+                        }
+                        
+                        const urlInput = document.getElementById("url-input");
+                        const urlForm = document.getElementById("url-form");
+                        
+                        urlInput.value = url.href;
+                        
+                        // Use the existing browser navigation handler.
+                        urlForm.requestSubmit();
+                        
+                        closeGamesPanel();
+                        
+                    } catch (error) {
+                        
+                        console.error("Could not open game:", error);
+                        alert("Could not open this game.");
+                        
+                    }
+                    
+                });
+                
+                gamesList.appendChild(button);
+                
+            });
+            
+            gamesLoaded = true;
+            
+        } catch (error) {
+            
+            console.error("Could not load games:", error);
+            
+            gamesList.innerHTML =
+            '<p class="games-message">Could not load games.json. Check the file path and server.</p>';
+            
+        } finally {
+            
+            loadingGames = false;
+            
+        }
+        
+    }
+    
+    // Open and close Games panel
+    gamesLauncher.addEventListener("click", async (event) => {
+        
+        event.stopPropagation();
+        
+        closeMenu();
+        
+        if (gamesPanel.classList.contains("active")) {
             closeGamesPanel();
-        });
-
-        gamesPanel.addEventListener("click", (event) => {
-            event.stopPropagation();
-        });
-
-        // ------------------------------
-        // OUTSIDE CLICK + ESCAPE
-        // ------------------------------
-
-        document.addEventListener("click", (event) => {
-
+            return;
+        }
+        
+        // Show loading state at the gamepad's position.
+        gamesPanel.classList.add("active");
+        gamesPanel.setAttribute("aria-hidden", "false");
+        
+        gamesLauncher.setAttribute("aria-expanded", "true");
+        
+        positionGamesPanel();
+        
+        await loadGames();
+        
+        // Recalculate after the games have loaded.
+        if (gamesPanel.classList.contains("active")) {
+            positionGamesPanel();
+        }
+        
+    });
+    
+    closeGames.addEventListener("click", (event) => {
+        event.stopPropagation();
+        closeGamesPanel();
+    });
+    
+    gamesPanel.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
+    
+    // ------------------------------
+    // OUTSIDE CLICK + ESCAPE
+    // ------------------------------
+    
+    document.addEventListener("click", (event) => {
+        
+        closeMenu();
+        
+        if (
+        !gamesPanel.contains(event.target) &&
+        !gamesLauncher.contains(event.target)
+        ) {
+            closeGamesPanel();
+        }
+        
+    });
+    
+    document.addEventListener("keydown", (event) => {
+        
+        if (event.key === "Escape") {
             closeMenu();
-
-            if (
-                !gamesPanel.contains(event.target) &&
-                !gamesLauncher.contains(event.target)
-            ) {
-                closeGamesPanel();
-            }
-
-        });
-
-        document.addEventListener("keydown", (event) => {
-
-            if (event.key === "Escape") {
-                closeMenu();
-                closeGamesPanel();
-            }
-
-        });
-
-        // Keep dropdown attached to button when viewport changes.
-        window.addEventListener("resize", () => {
-
-            if (gamesPanel.classList.contains("active")) {
-                positionGamesPanel();
-            }
-
-        });
-
-        window.addEventListener("scroll", () => {
-
-            if (gamesPanel.classList.contains("active")) {
-                positionGamesPanel();
-            }
-
-        }, true);
-
-    </script>
+            closeGamesPanel();
+        }
+        
+    });
+    
+    // Keep dropdown attached to button when viewport changes.
+    window.addEventListener("resize", () => {
+        
+        if (gamesPanel.classList.contains("active")) {
+            positionGamesPanel();
+        }
+        
+    });
+    
+    window.addEventListener("scroll", () => {
+        
+        if (gamesPanel.classList.contains("active")) {
+            positionGamesPanel();
+        }
+        
+    }, true);
+    
+</script>
 
 </body>
 </html>
