@@ -158,3 +158,119 @@ input:focus-visible {
     color: #555555;
     margin-top: 4000px;
 }
+
+/* Games launcher */
+#games-launcher {
+    position: relative;
+}
+
+/* Games dropdown */
+#games-panel {
+    position: fixed;
+
+    /* Position is calculated from the gamepad button */
+    top: 0;
+    left: 0;
+
+    width: 310px;
+    max-width: calc(100vw - 24px);
+    max-height: 420px;
+    overflow-y: auto;
+
+    background: #171717;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 13px;
+    padding: 16px;
+
+    z-index: 9999;
+
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(-8px) scale(0.97);
+    transform-origin: top right;
+
+    transition:
+        opacity 160ms ease,
+        transform 160ms ease,
+        visibility 160ms ease;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+#games-panel.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.games-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.games-header h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.games-header p {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    opacity: 0.5;
+    margin: 5px 0 0;
+}
+
+#close-games {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 2px 7px;
+}
+
+#games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.game-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.game-item:hover {
+    background: #303030;
+    border-color: #666;
+}
+
+.game-item ion-icon {
+    font-size: 20px;
+    color: #aaa;
+}
+
+.games-message {
+    font-size: 12px;
+    opacity: 0.6;
+    text-align: center;
+    padding: 18px 5px;
+}
