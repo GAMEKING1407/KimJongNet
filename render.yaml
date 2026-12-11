@@ -1,5 +1,5 @@
 services:
-  - name: uv-static
+  - name: KimJongNet
     type: web
     runtime: static
     env: static
