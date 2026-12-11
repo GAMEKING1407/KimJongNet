@@ -11,4 +11,9 @@
 
 .cloak-img {
     width: 20px;
+    transition: .2s;
+}
+
+.cloak-img:hover {
+    transform: scale(1.4);
 }
