@@ -1,4 +1,3 @@
-
 #kim_img {
     border-radius: 100%;
     width: 100px;
@@ -16,4 +15,138 @@
 
 .cloak-img:hover {
     transform: scale(1.4);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #7955ee;
+    outline-offset: 3px;
+}
+
+/* Small screen warning */
+
+#small-screen-overlay {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #small-screen-overlay {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        text-align: center;
+        background: #171717;
+        color: white;
+    }
+}
+
+/* Menu */
+
+#menu-overlay {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+    top: 65px;
+    right: 15px;
+    width: 260px;
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--menu-background, #222);
+    color: var(--menu-color, white);
+    box-shadow: 0 10px 35px #0004;
+}
+
+#menu-overlay.active {
+    display: block;
+}
+
+.menu-heading {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: .6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 10px 8px;
+}
+
+.option {
+    padding: 11px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.option:hover {
+    background: #ffffff15;
+}
+
+/* Cloaking */
+
+#cloaking {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 5px;
+}
+
+.cloak-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 10px 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #ffffff0b;
+    color: inherit;
+    transition: .15s ease;
+}
+
+.cloak-option:hover {
+    background: #ffffff18;
+    transform: translateY(-2px);
+}
+
+.cloak-option.selected {
+    border-color: #7955ee;
+    background: #7955ee22;
+}
+
+.cloak-img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.cloak-option span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.menu-divider {
+    height: 1px;
+    background: #ffffff20;
+    margin: 12px 0;
 }
