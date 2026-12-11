@@ -38,5 +38,10 @@
         "icon" : "gmail.ico",
         "name": "Gmail",
         "title": "Gmail"
+    },
+    {
+        "icon" : "coursera.ico",
+        "name": "Coursera",
+        "title": "Dashboard | Coursera"
     }
 ]
