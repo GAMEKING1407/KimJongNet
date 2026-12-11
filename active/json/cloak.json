@@ -18,5 +18,15 @@
         "icon" : "newtab.png",
         "name": "New Tab",
         "title": "New Tab"
+    },
+    {
+        "icon" : "scratch.ico",
+        "name": "Scratch",
+        "title": "Scratch - Search"
+    },
+    {
+        "icon" : "drive.ico",
+        "name": "Google Drive",
+        "title": "Home - Google Drive"
     }
 ]
