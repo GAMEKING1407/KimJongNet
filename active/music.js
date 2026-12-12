@@ -53,7 +53,11 @@ searchForm.addEventListener("submit", async (e) => {
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const tracks = data.tracks || [];
+
+    // Supports both YTM (data.items) and Tidal (data.tracks)
+    const tracks = Array.isArray(data)
+      ? data
+      : data.items || data.tracks || data.results || [];
 
     if (!tracks.length) {
       statusEl.textContent = "No tracks found.";
@@ -61,7 +65,7 @@ searchForm.addEventListener("submit", async (e) => {
     }
 
     statusEl.style.display = "none";
-    renderTracks(tracks, data.source || "tidal");
+    renderTracks(tracks, data.source || "ytm");
   } catch (err) {
     console.error(err);
     statusEl.textContent = `Search failed (${err.message}). Check that the server is running.`;
@@ -71,14 +75,14 @@ searchForm.addEventListener("submit", async (e) => {
 function renderTracks(tracks, defaultSource) {
   trackListEl.innerHTML = "";
   tracks.forEach((track) => {
-    const title = track.title || "Unknown Title";
+    const title = track.title || track.name || "Unknown Title";
     const artist =
       Array.isArray(track.artists) && track.artists.length
-        ? track.artists.map((a) => a.name).join(", ")
-        : track.artist?.name || "Unknown Artist";
+        ? track.artists.map((a) => a.name || a).join(", ")
+        : track.artist?.name || track.artist || "Unknown Artist";
     const duration = track.duration || 0;
     const source = track.source || defaultSource;
-    const rawArt = track.album?.cover || track.cover || "";
+    const rawArt = track.artwork || track.album?.cover || track.cover || "";
     const artUrl = getArtUrl(rawArt);
 
     const item = document.createElement("div");
@@ -119,7 +123,7 @@ function playTrack({ id, source, title, artist, duration, artUrl }) {
 
   const params = new URLSearchParams({
     id: String(id ?? ""),
-    source: source ?? "tidal",
+    source: source ?? "ytm",
     title: title ?? "",
     artist: artist ?? "",
     duration: String(duration ?? ""),
