@@ -274,3 +274,7 @@ input:focus-visible {
     text-align: center;
     padding: 18px 5px;
 }
+
+input {
+    border-radius: 100px;
+}
