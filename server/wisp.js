@@ -1,16 +1,13 @@
-import { createServer } from "node:http";
 import { server as wisp } from "@mercuryworkshop/wisp-js/server";
+import http from "node:http";
 
-const server = createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "text/plain" });
-  res.end("Wisp server is running.");
-});
+const server = http.createServer(/* your static/express handler */);
 
 server.on("upgrade", (req, socket, head) => {
-  wisp.routeRequest(req, socket, head);
-});
-
-const PORT = process.env.PORT || 8080;
-server.listen(PORT, () => {
-  console.log(`Wisp server listening on port ${PORT}`);
+  if (req.url.endsWith("/wisp/")) {
+    // <-- Check this exact path in your backend!
+    wisp.routeRequest(req, socket, head);
+  } else {
+    socket.end();
+  }
 });
