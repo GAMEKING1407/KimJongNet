@@ -2,7 +2,9 @@ import { registerSW } from "/active/prxy/register-sw.mjs";
 import * as BareMux from "/active/prxy/baremux/index.mjs";
 import { getFavicon, rAlert } from "./utils.mjs";
 
-const connection = new BareMux.BareMuxConnection("/active/prxy/baremux/worker.js");
+const connection = new BareMux.BareMuxConnection(
+  "/active/prxy/baremux/worker.js",
+);
 
 export function search(input, template) {
   try {
@@ -20,25 +22,23 @@ export function search(input, template) {
 export async function getUV(input) {
   try {
     await registerSW();
-    rAlert("SW ✓");
+    rAlert("SW ?");
   } catch (err) {
     rAlert(`SW failed to register.<br>${err.toString()}`);
     throw err;
   }
 
-  // Uses DuckDuckGo HTML version (you can also use "https://duckduckgo.com" for the full JS version)
-  let url = search(input, "https://html.duckduckgo.com/html?t=h_&q=%s");
+  const url = search(input, "https://duckduckgo.com");
 
-  // Replace with your own wss:// URL if self-hosting Wisp
-  let wispUrl = "wss://miniature-enigma-wvg997g4vgrfww-8080.app.github.dev/";
+  const wispUrl =
+    (location.protocol === "https:" ? "wss://" : "ws://") +
+    location.host +
+    "/wisp/";
 
-  if ((await connection.getTransport()) !== "/active/prxy/epoxy/index.mjs") {
-    await connection.setTransport("/active/prxy/epoxy/index.mjs", [
-      { wisp: wispUrl },
-    ]);
-  }
+  await connection.setTransport("/active/prxy/epoxy/index.mjs", [
+    { wisp: wispUrl },
+  ]);
 
-  let viewUrl = __uv$config.prefix + __uv$config.encodeUrl(url);
-
+  const viewUrl = __uv$config.prefix + __uv$config.encodeUrl(url);
   return viewUrl;
 }
