@@ -1,0 +1,169 @@
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const statusEl = document.getElementById("status");
+const trackListEl = document.getElementById("trackList");
+
+const audio = document.getElementById("audio");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const seekBar = document.getElementById("seekBar");
+const volumeBar = document.getElementById("volumeBar");
+const currentTimeEl = document.getElementById("currentTime");
+const totalTimeEl = document.getElementById("totalTime");
+const playerTitle = document.getElementById("playerTitle");
+const playerArtist = document.getElementById("playerArtist");
+const playerArt = document.getElementById("playerArt");
+
+let activeCard = null;
+audio.volume = volumeBar.value;
+
+function formatTime(sec) {
+  if (!sec || isNaN(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function getArtUrl(rawUrl) {
+  if (!rawUrl) return "";
+  return `/api/music/art?u=${encodeURIComponent(rawUrl)}`;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+searchForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const q = searchInput.value.trim();
+  if (!q) return;
+
+  statusEl.textContent = "Searching...";
+  statusEl.style.display = "block";
+  trackListEl.innerHTML = "";
+
+  try {
+    const res = await fetch(
+      `/api/music/search?q=${encodeURIComponent(q)}&limit=25`,
+    );
+    const data = await res.json();
+    const tracks = Array.isArray(data)
+      ? data
+      : data.tracks || data.items || data.results || [];
+
+    if (!tracks.length) {
+      statusEl.textContent = "No results found.";
+      return;
+    }
+
+    statusEl.style.display = "none";
+    renderTracks(tracks);
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent =
+      "Error reaching /api/music/search. Make sure both servers are running.";
+  }
+});
+
+function renderTracks(tracks) {
+  trackListEl.innerHTML = "";
+  tracks.forEach((track) => {
+    const title = track.title || track.name || "Unknown Title";
+    const artist = Array.isArray(track.artists)
+      ? track.artists.map((a) => a.name || a).join(", ")
+      : track.artist?.name || track.artist || "Unknown Artist";
+    const duration = track.duration || 0;
+    const source = track.source || "tidal";
+    const rawArt =
+      track.artwork ||
+      track.cover ||
+      track.thumbnail ||
+      track.album?.cover ||
+      "";
+    const artUrl = getArtUrl(rawArt);
+
+    const item = document.createElement("div");
+    item.className = "track-item";
+    item.innerHTML = `
+      <img class="track-art" src="${artUrl}" alt="" onerror="this.style.visibility='hidden'" />
+      <div class="track-info">
+        <div class="track-title">${escapeHtml(title)}</div>
+        <div class="track-artist">${escapeHtml(artist)}</div>
+      </div>
+      <div class="track-duration">${formatTime(duration)}</div>
+    `;
+
+    item.addEventListener("click", () => {
+      if (activeCard) activeCard.classList.remove("active");
+      item.classList.add("active");
+      activeCard = item;
+
+      playTrack({
+        id: track.id,
+        source,
+        title,
+        artist,
+        duration,
+        artUrl,
+      });
+    });
+
+    trackListEl.appendChild(item);
+  });
+}
+
+function playTrack({ id, source, title, artist, duration, artUrl }) {
+  playerTitle.textContent = title;
+  playerArtist.textContent = artist;
+  playerArt.src = artUrl;
+  playerArt.style.visibility = artUrl ? "visible" : "hidden";
+
+  const params = new URLSearchParams({
+    id: id ?? "",
+    source: source ?? "tidal",
+    title: title ?? "",
+    artist: artist ?? "",
+    duration: duration ?? "",
+  });
+
+  audio.src = `/api/music/stream?${params.toString()}`;
+  audio.play().catch((err) => console.error("Playback error:", err));
+}
+
+playPauseBtn.addEventListener("click", () => {
+  if (!audio.src) return;
+  if (audio.paused) {
+    audio.play();
+  } else {
+    audio.pause();
+  }
+});
+
+audio.addEventListener("play", () => {
+  playPauseBtn.textContent = "⏸";
+});
+
+audio.addEventListener("pause", () => {
+  playPauseBtn.textContent = "▶";
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (!audio.duration) return;
+  seekBar.max = Math.floor(audio.duration);
+  seekBar.value = Math.floor(audio.currentTime);
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+  totalTimeEl.textContent = formatTime(audio.duration);
+});
+
+seekBar.addEventListener("input", () => {
+  audio.currentTime = seekBar.value;
+});
+
+volumeBar.addEventListener("input", () => {
+  audio.volume = volumeBar.value;
+});
