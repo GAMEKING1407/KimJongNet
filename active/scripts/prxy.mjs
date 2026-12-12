@@ -28,11 +28,12 @@ export async function getUV(input) {
     throw err;
   }
 
-  // Uses the full DuckDuckGo site and supports direct URLs via search()
   const url = search(input, "https://duckduckgo.com");
 
-  // Dynamically builds ws:// or wss:// based on your current host
-  const wispUrl = `wss://localhost:8080`;
+  const wispUrl =
+    (location.protocol === "https:" ? "wss://" : "ws://") +
+    location.host +
+    "/wisp/";
 
   if ((await connection.getTransport()) !== "/active/prxy/epoxy/index.mjs") {
     await connection.setTransport("/active/prxy/epoxy/index.mjs", [
