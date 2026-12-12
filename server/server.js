@@ -1,9 +1,12 @@
 import { createServer } from "node:http";
+import path from "node:path";
 import express from "express";
 import wisp from "wisp-server-node";
 import { createProxyMiddleware } from "http-proxy-middleware";
 
-const rootDir = process.cwd();
+const rootDir = path.resolve(import.meta.dirname, "..");
+console.log("Serving static files from:", rootDir);
+
 const app = express();
 const PORT = process.env.PORT || 8000;
 const MUSIC_API_URL = process.env.MUSIC_API_URL || "http://localhost:2010";
@@ -13,7 +16,6 @@ app.use((req, _res, next) => {
   next();
 });
 
-// Forward /api/music requests to the Bun/Fastify music backend
 app.use(
   "/api/music",
   createProxyMiddleware({
