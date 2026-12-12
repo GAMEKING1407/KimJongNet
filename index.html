@@ -1,16 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Opening Kim in 2 seconds</title>
-    <script>
-            setTimeout(function () {
-                window.location.href = "/active";
-            }, 2000);
-    </script>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
     <p>huh?</p>
-</body>
+
+    <button
+      onclick="
+        setTimeout(function () {
+          window.location.href = '/active';
+        }, 2000)
+      "
+    >
+      Launch Kim (Takes 2 seconds)
+    </button>
+  </body>
 </html>
