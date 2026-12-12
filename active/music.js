@@ -58,6 +58,7 @@ searchForm.addEventListener("submit", async (e) => {
     const tracks = Array.isArray(data)
       ? data
       : data.items || data.tracks || data.results || [];
+      
 
     if (!tracks.length) {
       statusEl.textContent = "No tracks found.";
