@@ -254,7 +254,7 @@ button:focus-visible {
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    transition: 0.15s, border-color 0.15s;
 }
 
 .game-item:hover {
