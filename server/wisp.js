@@ -14,8 +14,9 @@ app.use(express.static(rootDir));
 
 const server = createServer(app);
 
+// Make sure it accepts BOTH "/wisp" and "/wisp/"
 server.on("upgrade", (req, socket, head) => {
-  if (req.url.endsWith("/wisp/")) {
+  if (req.url.startsWith("/wisp")) {
     wisp.routeRequest(req, socket, head);
   } else {
     socket.end();
