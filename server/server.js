@@ -2,12 +2,23 @@ import 'dotenv/config';
 import express from 'express';
 
 const app = express();
+
+// 1. Allow requests from your port 8000 frontend (CORS)
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Headers', 'Content-Type');
+  res.header('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  if (req.method === 'OPTIONS') return res.sendStatus(200);
+  next();
+});
+
 app.use(express.json());
 
-const GROQ_API_URL = 'https://groq.com';
+// 2. Actual Groq Chat Completions endpoint
+const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 app.post('/api/chat', async (req, res) => {
-  const { message, model = 'llama-3.3-70b-versatile' } = req.body;
+  const { message, model = 'openai/gpt-oss-120b' } = req.body;
 
   if (!message) {
     return res.status(400).json({ error: 'Message is required' });

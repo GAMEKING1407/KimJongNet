@@ -37,6 +37,28 @@
     <!-- Browser scripts -->
     <script src="scripts/lstimer.js" defer></script>
     <script src="scripts/tabs.mjs" type="module"></script>
+
+<style>
+#kim-ai-panel{position:fixed;right:20px;bottom:20px;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 40px));display:flex;flex-direction:column;background:#171717;color:#fff;border:1px solid #383838;border-radius:14px;box-shadow:0 16px 50px rgba(0,0,0,.5);z-index:100000;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.98);transition:opacity 160ms ease,transform 160ms ease,visibility 160ms ease;font-family:Inter,sans-serif}
+#kim-ai-panel.active{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.kim-ai-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#202020;border-bottom:1px solid #333}
+.kim-ai-title{display:flex;flex-direction:column;gap:3px}
+.kim-ai-title strong{font-size:14px}.kim-ai-title span{font-size:10px;opacity:.55;letter-spacing:1px}
+#kim-ai-close{border:0;background:transparent;color:white;font-size:24px;cursor:pointer}
+#kim-ai-messages{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px}
+.kim-ai-message{max-width:88%;padding:10px 12px;border-radius:11px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.kim-ai-message.assistant{align-self:flex-start;background:#292929;border:1px solid #383838}
+.kim-ai-message.user{align-self:flex-end;background:#343434;border:1px solid #4b4b4b}
+.kim-ai-message.error{align-self:flex-start;color:#ffb5b5;background:#351f1f;border:1px solid #603030}
+.kim-ai-composer{display:flex;gap:8px;padding:12px;border-top:1px solid #333;background:#202020}
+#kim-ai-input{flex:1;min-width:0;min-height:40px;max-height:110px;resize:vertical;border:1px solid #444;border-radius:9px;padding:10px;background:#111;color:white;font:inherit;font-size:13px;outline:none}
+#kim-ai-input:focus{border-color:#888}
+#kim-ai-send{border:1px solid #555;border-radius:9px;padding:0 13px;background:#333;color:white;font-weight:600;cursor:pointer}
+#kim-ai-send:disabled{opacity:.5;cursor:wait}
+#kim-ai-status{min-height:15px;padding:0 13px 8px;color:#aaa;background:#202020;font-size:10px}
+@media(max-width:520px){#kim-ai-panel{right:10px;bottom:10px;width:calc(100vw - 20px);height:min(520px,calc(100vh - 20px))}}
+</style>
+
 </head>
 
 <body>
@@ -110,6 +132,15 @@ aria-controls="games-panel"
 title="Games">
 
 <ion-icon name="game-controller-outline"></ion-icon>
+</button>
+
+<!-- kim AI button -->
+<button type="button" id="kim-ai-launcher"
+    aria-label="Open kim AI"
+    aria-expanded="false"
+    aria-controls="kim-ai-panel"
+    title="kim AI">
+    <ion-icon name="sparkles-outline"></ion-icon>
 </button>
 
 </div>
@@ -189,7 +220,6 @@ title="Games">
     <div class="games-header">
         <div>
             <h2>Games</h2>
-            <p>MINISTRY OF GAMING</p>
         </div>
         
         <button type="button" id="close-games"
@@ -201,6 +231,25 @@ title="Games">
     </div>
     
 </div>
+
+
+<!-- kim AI chat panel -->
+<section id="kim-ai-panel" aria-hidden="true" aria-label="kim AI assistant">
+    <div class="kim-ai-header">
+        <div class="kim-ai-title">
+            <strong>kim AI</strong>
+        </div>
+        <button type="button" id="kim-ai-close" aria-label="Close kim AI">&times;</button>
+    </div>
+    <div id="kim-ai-messages" aria-live="polite">
+        <div class="kim-ai-message assistant">Hello. I'm kim AI. What can I help you with?</div>
+    </div>
+    <div id="kim-ai-status" role="status"></div>
+    <form class="kim-ai-composer" id="kim-ai-form">
+        <textarea id="kim-ai-input" rows="1" placeholder="Ask kim something..." aria-label="Message kim AI"></textarea>
+        <button type="submit" id="kim-ai-send">Send</button>
+    </form>
+</section>
 
 <!-- Website jokes -->
 <marquee scrollamount="12" direction="right">
@@ -630,6 +679,10 @@ title="Games">
     document.addEventListener("click", (event) => {
         
         closeMenu();
+
+        if (!aiPanel.contains(event.target) && !aiLauncher.contains(event.target)) {
+            closekimAI();
+        }
         
         if (
         !gamesPanel.contains(event.target) &&
@@ -645,6 +698,7 @@ title="Games">
         if (event.key === "Escape") {
             closeMenu();
             closeGamesPanel();
+            closekimAI();
         }
         
     });
@@ -666,6 +720,109 @@ title="Games">
         
     }, true);
     
+
+
+    // ------------------------------
+    // kim AI
+    // ------------------------------
+
+    const BACKEND_URL = "https://miniature-enigma-wvg997g4vgrfww-3000.app.github.dev/";
+
+    const aiLauncher = document.getElementById("kim-ai-launcher");
+    const aiPanel = document.getElementById("kim-ai-panel");
+    const aiClose = document.getElementById("kim-ai-close");
+    const aiForm = document.getElementById("kim-ai-form");
+    const aiInput = document.getElementById("kim-ai-input");
+    const aiSend = document.getElementById("kim-ai-send");
+    const aiMessages = document.getElementById("kim-ai-messages");
+    const aiStatus = document.getElementById("kim-ai-status");
+
+    function closekimAI() {
+        aiPanel.classList.remove("active");
+        aiPanel.setAttribute("aria-hidden", "true");
+        aiLauncher.setAttribute("aria-expanded", "false");
+    }
+
+    function addAIMessage(text, role = "assistant") {
+        const message = document.createElement("div");
+        message.className = `kim-ai-message ${role}`;
+        message.textContent = text;
+        aiMessages.appendChild(message);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    async function sendMessage(userText) {
+        const response = await fetch(BACKEND_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: userText })
+        });
+
+        let data;
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("The AI server returned an invalid response.");
+        }
+
+        if (!response.ok) {
+            throw new Error(data.error || `Request failed (${response.status})`);
+        }
+        if (typeof data.reply !== "string" || !data.reply.trim()) {
+            throw new Error("The AI server did not return a reply.");
+        }
+        return data.reply;
+    }
+
+    aiLauncher.addEventListener("click", (event) => {
+        event.stopPropagation();
+        closeMenu();
+        closeGamesPanel();
+
+        if (aiPanel.classList.contains("active")) {
+            closekimAI();
+        } else {
+            aiPanel.classList.add("active");
+            aiPanel.setAttribute("aria-hidden", "false");
+            aiLauncher.setAttribute("aria-expanded", "true");
+            aiInput.focus();
+        }
+    });
+
+    aiPanel.addEventListener("click", event => event.stopPropagation());
+    aiClose.addEventListener("click", closekimAI);
+
+    aiForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const userText = aiInput.value.trim();
+        if (!userText || aiSend.disabled) return;
+
+        addAIMessage(userText, "user");
+        aiInput.value = "";
+        aiSend.disabled = true;
+        aiStatus.textContent = "kim is thinking...";
+
+        try {
+            const reply = await sendMessage(userText);
+            addAIMessage(reply, "assistant");
+            aiStatus.textContent = "";
+        } catch (error) {
+            console.error("kim AI error:", error);
+            addAIMessage(`Couldn't reach kim AI: ${error.message}`, "error");
+            aiStatus.textContent = "Check that your backend is running and accessible.";
+        } finally {
+            aiSend.disabled = false;
+            aiInput.focus();
+        }
+    });
+
+    aiInput.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            aiForm.requestSubmit();
+        }
+    });
+
 </script>
 
 </body>
