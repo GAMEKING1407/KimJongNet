@@ -32,7 +32,7 @@ export async function getUV(input) {
   const url = search(input, "https://duckduckgo.com");
 
   // Dynamically builds ws:// or wss:// based on your current host
-  const wispUrl = `http://localhost:8080/wisp/`;
+  const wispUrl = `wss://localhost:8080`;
 
   if ((await connection.getTransport()) !== "/active/prxy/epoxy/index.mjs") {
     await connection.setTransport("/active/prxy/epoxy/index.mjs", [
