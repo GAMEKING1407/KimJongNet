@@ -237,6 +237,7 @@
 
     <!-- Main application logic -->
     <script type="module">
+      import { getFavicon, rAlert } from "./utils.mjs";
       import cloakOptions from "./json/cloak.json" with { type: "json" };
 
       // ------------------------------
@@ -293,6 +294,7 @@
         link.href = iconUrl;
 
         document.title = name;
+        rAlert(`Set Cloak: ${name}`);
       }
 
       function updateSelected(selectedButton) {
@@ -309,11 +311,11 @@
           CLOAK_KEY,
           JSON.stringify({
             icon: option.icon,
-            name: option.name ?? option.title,
+            name: option.title,
           }),
         );
 
-        setCloak(`assets/${option.icon}`, option.title ?? option.name);
+        setCloak(`assets/${option.icon}`, option.title);
 
         updateSelected(button);
       }
