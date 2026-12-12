@@ -30,13 +30,11 @@ export async function getUV(input) {
 
   const url = search(input, "https://duckduckgo.com");
 
-  // Matches your current domain/port (e.g., ws://localhost:8080/wisp/ or wss://https://onrender.com)
   const wispUrl =
     (location.protocol === "https:" ? "wss://" : "ws://") +
     location.host +
     "/wisp/";
 
-  // Always update transport so BareMux overwrites the old cached port 3000 URL
   await connection.setTransport("/active/prxy/epoxy/index.mjs", [
     { wisp: wispUrl },
   ]);
