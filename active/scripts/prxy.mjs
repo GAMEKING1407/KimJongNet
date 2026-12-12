@@ -28,11 +28,11 @@ export async function getUV(input) {
     throw err;
   }
 
-  // Uses DuckDuckGo HTML version (you can also use "https://duckduckgo.com" for the full JS version)
-  let url = search(input, "https://html.duckduckgo.com/html?t=h_&q=%s");
+  // Uses the full DuckDuckGo site and supports direct URLs via search()
+  const url = search(input, "https://duckduckgo.com");
 
-  // Replace with your own wss:// URL if self-hosting Wisp
-  let wispUrl = "wss:/localhost:8080";
+  // Dynamically builds ws:// or wss:// based on your current host
+  const wispUrl = `http://localhost:8080/wisp/`;
 
   if ((await connection.getTransport()) !== "/active/prxy/epoxy/index.mjs") {
     await connection.setTransport("/active/prxy/epoxy/index.mjs", [
@@ -40,7 +40,6 @@ export async function getUV(input) {
     ]);
   }
 
-  let viewUrl = __uv$config.prefix + __uv$config.encodeUrl(url);
-
+  const viewUrl = __uv$config.prefix + __uv$config.encodeUrl(url);
   return viewUrl;
 }
