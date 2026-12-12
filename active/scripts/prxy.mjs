@@ -2,7 +2,9 @@ import { registerSW } from "/active/prxy/register-sw.mjs";
 import * as BareMux from "/active/prxy/baremux/index.mjs";
 import { getFavicon, rAlert } from "./utils.mjs";
 
-const connection = new BareMux.BareMuxConnection("/active/prxy/baremux/worker.js");
+const connection = new BareMux.BareMuxConnection(
+  "/active/prxy/baremux/worker.js",
+);
 
 export function search(input, template) {
   try {
@@ -30,7 +32,7 @@ export async function getUV(input) {
   let url = search(input, "https://html.duckduckgo.com/html?t=h_&q=%s");
 
   // Replace with your own wss:// URL if self-hosting Wisp
-  let wispUrl = "wss://miniature-enigma-wvg997g4vgrfww-8080.app.github.dev/";
+  let wispUrl = "wss:/localhost:8080";
 
   if ((await connection.getTransport()) !== "/active/prxy/epoxy/index.mjs") {
     await connection.setTransport("/active/prxy/epoxy/index.mjs", [
