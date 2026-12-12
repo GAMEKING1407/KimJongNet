@@ -28,8 +28,7 @@ button {
     cursor: pointer;
 }
 
-button:focus-visible,
-input:focus-visible {
+button:focus-visible {
     outline: 2px solid #7955ee;
     outline-offset: 3px;
 }
@@ -275,6 +274,10 @@ input:focus-visible {
     padding: 18px 5px;
 }
 
-input {
-    border-radius: 100px;
+
+.url-input {
+    border-radius: 20%;
+    border-style: solid;
+    border-color: #171717;
+    color: #171717;
 }
