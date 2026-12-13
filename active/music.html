@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kim | Music</title>
-
     <link rel="stylesheet" href="style/style.css" />
   </head>
   <body>
@@ -37,7 +36,7 @@
         </div>
       </div>
 
-      <div class="controls">
+      <div class="music-controls">
         <div class="control-buttons">
           <button class="play-btn" id="playPauseBtn" title="Play/Pause">
             ▶
@@ -68,9 +67,20 @@
           value="0.8"
         />
       </div>
+
+      <div id="advert">
+        Built on
+        <a
+          href="https://github.com/x8rr/music"
+          target="_blank"
+          rel="noopener noreferrer"
+        ></a>
+      </div>
     </div>
 
     <audio id="audio"></audio>
+
     <script src="./music.js"></script>
+    <script src="/active/account-ui.js"></script>
   </body>
 </html>

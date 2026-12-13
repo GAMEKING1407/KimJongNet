@@ -4,8 +4,9 @@
   "description": "the best thing ever",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "bun run server/server.js"
+    "dev": "bun --watch server/server.ts",
+    "start": "bun --watch --hot server/server.ts",
+    "test": "bun test"
   },
   "repository": {
     "type": "git",
