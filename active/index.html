@@ -7,43 +7,42 @@
     <title>KimJongNet</title>
 
     <meta name="theme-color" content="#171717" />
-    <meta
-      name="description"
-      content="KimJongNet - A lightweight web browser."
-    />
+    <meta name="description" content="A lightweight web browser." />
 
     <link rel="icon" type="image/png" href="assets/kim.png" />
 
+    <!-- Styles -->
     <link rel="stylesheet" href="style/global.css" />
     <link rel="stylesheet" href="style/browser.css" />
     <link rel="stylesheet" href="style/style.css" />
-    <link rel="stylesheet" href="style/music.css" />
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
+    <!-- VanJS -->
     <script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.5.2.nomodule.min.js"></script>
 
+    <!-- Ionicons -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
     ></script>
-
     <script
       nomodule
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
     ></script>
 
+    <!-- Ultraviolet -->
     <script src="uv/uv.bundle.js" defer></script>
     <script src="uv/uv.config.js" defer></script>
 
+    <!-- Browser scripts -->
     <script src="scripts/lstimer.js" defer></script>
-    <script src="scripts/music.js" defer></script>
     <script src="scripts/tabs.mjs" type="module"></script>
   </head>
 
@@ -57,17 +56,19 @@
       </div>
     </div>
 
-    <!-- Browser content -->
+    <!-- Main browser content -->
     <div id="nav"></div>
     <div id="main-content"></div>
     <div id="tab-view"></div>
 
-    <!-- Sidebar -->
+    <!-- Browser sidebar -->
     <div class="sidebar-container">
       <header>
+        <!-- Browser identity -->
         <div class="page-data">
-          <img id="kim_img" src="assets/kim.png" alt="KimJongNet" />
+          <img id="kim_img" src="assets/kim.png" alt="Browser logo" />
 
+          <!-- Browser controls -->
           <div id="controls">
             <button
               type="button"
@@ -79,40 +80,50 @@
               <ion-icon name="home-outline"></ion-icon>
             </button>
 
-            <button type="button" id="page-back" aria-label="Back">
+            <button type="button" id="page-back" aria-label="Back" title="Back">
               <ion-icon name="arrow-back-outline"></ion-icon>
             </button>
 
-            <button type="button" id="page-forward" aria-label="Forward">
+            <button
+              type="button"
+              id="page-forward"
+              aria-label="Forward"
+              title="Forward"
+            >
               <ion-icon name="arrow-forward-outline"></ion-icon>
             </button>
 
-            <button type="button" id="page-refresh" aria-label="Refresh">
+            <button
+              type="button"
+              id="page-refresh"
+              aria-label="Refresh"
+              title="Refresh"
+            >
               <ion-icon name="refresh-outline"></ion-icon>
             </button>
 
+            <!-- Menu button -->
             <button
               type="button"
               id="options-btn"
               aria-label="Open menu"
               aria-expanded="false"
               aria-controls="menu-overlay"
+              title="Menu"
             >
               <ion-icon name="menu-outline"></ion-icon>
             </button>
 
+            <!-- Games button -->
             <button
               type="button"
               id="games-launcher"
               aria-label="Open Games"
               aria-expanded="false"
               aria-controls="games-panel"
+              title="Games"
             >
               <ion-icon name="game-controller-outline"></ion-icon>
-            </button>
-
-            <button id="music-launcher" type="button" title="Music">
-              <ion-icon name="musical-notes-outline"></ion-icon>
             </button>
           </div>
         </div>
@@ -132,12 +143,14 @@
           />
         </form>
 
+        <!-- New tab -->
         <button type="button" id="new-tab" class="hover-focus2">
           <ion-icon name="add-outline"></ion-icon>
           <span>New Tab</span>
         </button>
       </header>
 
+      <!-- Tabs -->
       <div id="tab-list"></div>
     </div>
 
@@ -178,130 +191,20 @@
       </div>
     </div>
 
-    <section id="music-panel" aria-hidden="true">
-      <button id="close-music" type="button" aria-label="Close music">✕</button>
-
-      <form id="searchForm">
-        <input id="searchInput" type="search" placeholder="Search music..." />
-        <button type="submit">Search</button>
-      </form>
-
-      <div id="status"></div>
-      <div id="trackList"></div>
-
-      <div id="music-player">
-        <img id="playerArt" alt="" />
+    <!-- Games panel -->
+    <div id="games-panel" aria-hidden="true">
+      <div class="games-header">
         <div>
-          <div id="playerTitle">Nothing playing</div>
-          <div id="playerArtist"></div>
+          <h2>Games</h2>
         </div>
 
-        <button id="playPauseBtn" type="button">▶</button>
-
-        <span id="currentTime">0:00</span>
-        <input id="seekBar" type="range" min="0" value="0" />
-        <span id="totalTime">0:00</span>
-
-        <input
-          id="volumeBar"
-          type="range"
-          min="0"
-          max="1"
-          step="0.01"
-          value="0.8"
-        />
-
-        <audio id="audio"></audio>
-      </div>
-    </section>
-
-    <!-- Music -->
-    <div id="music-panel" aria-hidden="true">
-      <div class="music-header">
-        <div>
-          <h2>Kim Music</h2>
-          <p>Search. Discover. Listen.</p>
-        </div>
-
-        <button type="button" id="close-music" aria-label="Close music">
+        <button type="button" id="close-games" aria-label="Close games">
           &times;
         </button>
       </div>
-
-      <form class="search-bar" id="searchForm">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Search songs, artists, or albums..."
-          autocomplete="off"
-          required
-        />
-
-        <button type="submit">Search</button>
-      </form>
-
-      <div id="status" class="status">
-        Search for a track to start listening.
-      </div>
-
-      <div id="trackList" class="track-list"></div>
-
-      <!-- Persistent player -->
-      <div class="player-bar">
-        <div class="now-playing">
-          <img id="playerArt" src="" alt="" hidden />
-
-          <div class="track-info">
-            <div class="track-title" id="playerTitle">Not playing</div>
-
-            <div class="track-artist" id="playerArtist">—</div>
-          </div>
-        </div>
-
-        <div class="controls">
-          <button
-            class="play-btn"
-            id="playPauseBtn"
-            type="button"
-            title="Play/Pause"
-          >
-            ▶
-          </button>
-
-          <div class="progress-wrap">
-            <span id="currentTime">0:00</span>
-
-            <input
-              type="range"
-              id="seekBar"
-              value="0"
-              min="0"
-              max="100"
-              step="1"
-            />
-
-            <span id="totalTime">0:00</span>
-          </div>
-        </div>
-
-        <div class="volume-control">
-          <ion-icon name="volume-high-outline"></ion-icon>
-
-          <input
-            type="range"
-            id="volumeBar"
-            min="0"
-            max="1"
-            step="0.05"
-            value="0.8"
-          />
-        </div>
-
-        <audio id="audio"></audio>
-      </div>
     </div>
 
-    <!-- Easter eggs -->
+    <!-- Website jokes -->
     <marquee scrollamount="12" direction="right">
       welcome to kimjongnet pls dont block this mr admin
     </marquee>
@@ -311,14 +214,13 @@
     <marquee scrollamount="6" direction="right">dont use fern</marquee>
 
     <marquee scrollamount="9">
-      nah im joking - lets hope
+      nah im joking- lets hope
       <a
         href="https://github.com/x8rr"
         target="_blank"
         rel="noopener noreferrer"
+        >x8rr</a
       >
-        x8rr
-      </a>
       sees this
     </marquee>
 
@@ -329,34 +231,19 @@
 
     <br />
 
-    <button
-      type="button"
-      onclick="alert('congrats you wasted 12 seconds of your life')"
-    >
+    <button onclick="alert('congrats you wasted 12 seconds of your life')">
       claim free nitro
     </button>
 
     <!-- Main application logic -->
     <script type="module">
-      let cloakOptions = [];
+      import { getFavicon, rAlert } from "./utils.mjs";
+      import cloakOptions from "./json/cloak.json" with { type: "json" };
 
-      try {
-        const response = await fetch("./json/games.json");
-
-        if (!response.ok) {
-          throw new Error(`Cloak JSON returned HTTP ${response.status}`);
-        }
-
-        cloakOptions = await response.json();
-
-        if (!Array.isArray(cloakOptions)) {
-          throw new Error("cloak.json must contain an array");
-        }
-      } catch (error) {
-        console.error("Could not load cloak options:", error);
-      }
-
+      // ------------------------------
       // MENU
+      // ------------------------------
+
       const optionsBtn = document.getElementById("options-btn");
       const overlay = document.getElementById("menu-overlay");
 
@@ -375,8 +262,8 @@
 
       optionsBtn.addEventListener("click", (event) => {
         event.stopPropagation();
+
         closeGamesPanel();
-        closeMusicPanel();
         toggleMenu();
       });
 
@@ -384,7 +271,10 @@
         event.stopPropagation();
       });
 
+      // ------------------------------
       // CLOAKING
+      // ------------------------------
+
       const CLOAK_KEY = "kim-cloak";
       const cloakSect = document.getElementById("cloaking");
 
@@ -402,7 +292,9 @@
 
         link.type = "image/png";
         link.href = iconUrl;
+
         document.title = name;
+        rAlert(`Set Cloak: ${name}`);
       }
 
       function updateSelected(selectedButton) {
@@ -419,15 +311,16 @@
           CLOAK_KEY,
           JSON.stringify({
             icon: option.icon,
-            name: option.name ?? option.title,
+            name: option.title,
           }),
         );
 
-        setCloak(`assets/${option.icon}`, option.title ?? option.name);
+        setCloak(`assets/${option.icon}`, option.title);
 
         updateSelected(button);
       }
 
+      // Create cloak buttons
       cloakOptions.forEach((option) => {
         const name = option.name ?? option.title;
 
@@ -437,6 +330,7 @@
 
         btn.type = "button";
         btn.className = "cloak-option";
+
         btn.setAttribute("aria-label", `Use ${name} cloak`);
         btn.setAttribute("aria-pressed", "false");
 
@@ -457,6 +351,7 @@
         cloakSect.appendChild(btn);
       });
 
+      // Restore saved cloak
       function restoreCloak() {
         const saved = localStorage.getItem(CLOAK_KEY);
 
@@ -496,13 +391,19 @@
 
       restoreCloak();
 
+      // Reset cloak
       document.getElementById("reset-cloak").addEventListener("click", () => {
         localStorage.removeItem(CLOAK_KEY);
+
         setCloak(defaultIcon, defaultTitle);
+
         updateSelected(null);
       });
 
+      // ------------------------------
       // GAMES
+      // ------------------------------
+
       const gamesLauncher = document.getElementById("games-launcher");
       const gamesPanel = document.getElementById("games-panel");
       const closeGames = document.getElementById("close-games");
@@ -514,42 +415,48 @@
       function closeGamesPanel() {
         gamesPanel.classList.remove("active");
         gamesPanel.setAttribute("aria-hidden", "true");
+
         gamesLauncher.setAttribute("aria-expanded", "false");
       }
 
-      function positionPanel(panel, launcher, maxHeight = 550) {
-        const rect = launcher.getBoundingClientRect();
+      // Position panel beneath the gamepad
+      function positionGamesPanel() {
+        const buttonRect = gamesLauncher.getBoundingClientRect();
 
-        const width = panel.offsetWidth;
-        const height = Math.min(panel.scrollHeight, maxHeight);
+        const panelWidth = gamesPanel.offsetWidth;
+        const panelHeight = Math.min(gamesPanel.scrollHeight, 420);
 
         const left = Math.max(
           12,
-          Math.min(rect.right - width, window.innerWidth - width - 12),
+          Math.min(
+            buttonRect.right - panelWidth,
+            window.innerWidth - panelWidth - 12,
+          ),
         );
 
-        let top = rect.bottom + 10;
+        let top = buttonRect.bottom + 10;
 
-        if (top + height > window.innerHeight - 12) {
-          top = rect.top - height - 10;
+        // If there isn't enough room below, open above.
+        if (top + panelHeight > window.innerHeight - 12) {
+          top = buttonRect.top - panelHeight - 10;
         }
 
-        top = Math.max(12, Math.min(top, window.innerHeight - height - 12));
+        top = Math.max(
+          12,
+          Math.min(top, window.innerHeight - panelHeight - 12),
+        );
 
-        panel.style.left = `${left}px`;
-        panel.style.top = `${top}px`;
+        gamesPanel.style.left = `${left}px`;
+        gamesPanel.style.top = `${top}px`;
       }
 
-      function positionGamesPanel() {
-        positionPanel(gamesPanel, gamesLauncher, 420);
-      }
-
+      // Load games from JSON
       async function loadGames() {
         if (gamesLoaded || loadingGames) return;
 
         loadingGames = true;
 
-        gamesList.textContent = "Loading games...";
+        gamesList.innerHTML = '<p class="games-message">Loading games...</p>';
 
         try {
           const response = await fetch("./json/games.json", {
@@ -575,8 +482,10 @@
               typeof game.url === "string",
           );
 
-          if (!validGames.length) {
-            gamesList.textContent = "No games available.";
+          if (validGames.length === 0) {
+            gamesList.innerHTML =
+              '<p class="games-message">No games available.</p>';
+
             gamesLoaded = true;
             return;
           }
@@ -607,11 +516,13 @@
                 const urlForm = document.getElementById("url-form");
 
                 urlInput.value = url.href;
+
+                // Use the existing browser navigation handler.
                 urlForm.requestSubmit();
 
                 closeGamesPanel();
               } catch (error) {
-                console.error(error);
+                console.error("Could not open game:", error);
                 alert("Could not open this game.");
               }
             });
@@ -622,31 +533,36 @@
           gamesLoaded = true;
         } catch (error) {
           console.error("Could not load games:", error);
-          gamesList.textContent = "Could not load games.json.";
+
+          gamesList.innerHTML =
+            '<p class="games-message">Could not load games.json. Check the file path and server.</p>';
         } finally {
           loadingGames = false;
         }
       }
 
+      // Open and close Games panel
       gamesLauncher.addEventListener("click", async (event) => {
         event.stopPropagation();
 
         closeMenu();
-        closeMusicPanel();
 
         if (gamesPanel.classList.contains("active")) {
           closeGamesPanel();
           return;
         }
 
+        // Show loading state at the gamepad's position.
         gamesPanel.classList.add("active");
         gamesPanel.setAttribute("aria-hidden", "false");
+
         gamesLauncher.setAttribute("aria-expanded", "true");
 
         positionGamesPanel();
 
         await loadGames();
 
+        // Recalculate after the games have loaded.
         if (gamesPanel.classList.contains("active")) {
           positionGamesPanel();
         }
@@ -661,56 +577,12 @@
         event.stopPropagation();
       });
 
-      // MUSIC
-      const musicLauncher = document.getElementById("music-launcher");
-      const musicPanel = document.getElementById("music-panel");
-      const closeMusic = document.getElementById("close-music");
+      // ------------------------------
+      // OUTSIDE CLICK + ESCAPE
+      // ------------------------------
 
-      function closeMusicPanel() {
-        musicPanel.classList.remove("active");
-        musicPanel.setAttribute("aria-hidden", "true");
-        musicLauncher.setAttribute("aria-expanded", "false");
-      }
-
-      function positionMusicPanel() {
-        positionPanel(musicPanel, musicLauncher, 550);
-      }
-
-      musicLauncher.addEventListener("click", (event) => {
-        event.stopPropagation();
-
-        closeMenu();
-        closeGamesPanel();
-
-        if (musicPanel.classList.contains("active")) {
-          closeMusicPanel();
-          return;
-        }
-
-        musicPanel.classList.add("active");
-        musicPanel.setAttribute("aria-hidden", "false");
-        musicLauncher.setAttribute("aria-expanded", "true");
-
-        positionMusicPanel();
-      });
-
-      closeMusic.addEventListener("click", (event) => {
-        event.stopPropagation();
-        closeMusicPanel();
-      });
-
-      musicPanel.addEventListener("click", (event) => {
-        event.stopPropagation();
-      });
-
-      // OUTSIDE CLICK
       document.addEventListener("click", (event) => {
-        if (
-          !overlay.contains(event.target) &&
-          !optionsBtn.contains(event.target)
-        ) {
-          closeMenu();
-        }
+        closeMenu();
 
         if (
           !gamesPanel.contains(event.target) &&
@@ -718,32 +590,19 @@
         ) {
           closeGamesPanel();
         }
-
-        if (
-          !musicPanel.contains(event.target) &&
-          !musicLauncher.contains(event.target)
-        ) {
-          closeMusicPanel();
-        }
       });
 
-      // ESCAPE
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
           closeMenu();
           closeGamesPanel();
-          closeMusicPanel();
         }
       });
 
-      // Reposition panels
+      // Keep dropdown attached to button when viewport changes.
       window.addEventListener("resize", () => {
         if (gamesPanel.classList.contains("active")) {
           positionGamesPanel();
-        }
-
-        if (musicPanel.classList.contains("active")) {
-          positionMusicPanel();
         }
       });
 
@@ -753,22 +612,9 @@
           if (gamesPanel.classList.contains("active")) {
             positionGamesPanel();
           }
-
-          if (musicPanel.classList.contains("active")) {
-            positionMusicPanel();
-          }
         },
         true,
       );
-
-      console.log("KimJongNet controls initialized");
-
-      console.log({
-        gamesLauncher: !!document.getElementById("games-launcher"),
-        gamesPanel: !!document.getElementById("games-panel"),
-        musicLauncher: !!document.getElementById("music-launcher"),
-        musicPanel: !!document.getElementById("music-panel"),
-      });
     </script>
   </body>
 </html>
