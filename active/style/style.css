@@ -1,275 +1,277 @@
 #kim_img {
-    border-radius: 100%;
-    width: 100px;
-    transition: .2s;
+  border-radius: 100%;
+  width: 100px;
+  transition: 0.2s;
 }
 
 #kim_img:hover {
-    transform: scale(1.4);
+  transform: scale(1.4);
 }
 
 .cloak-img {
-    width: 20px;
-    transition: .2s;
+  width: 20px;
+  transition: 0.2s;
 }
 
 .cloak-img:hover {
-    transform: scale(1.4);
+  transform: scale(1.4);
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
 }
 
 button {
-    font: inherit;
-    cursor: pointer;
+  font: inherit;
+  cursor: pointer;
 }
 
 button:focus-visible {
-    outline: 2px solid #7955ee;
-    outline-offset: 3px;
+  outline: 2px solid #7955ee;
+  outline-offset: 3px;
 }
 
 /* Small screen warning */
 
 #small-screen-overlay {
-    display: none;
+  display: none;
 }
 
 @media (max-width: 600px) {
-    #small-screen-overlay {
-        display: flex;
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        align-items: center;
-        justify-content: center;
-        padding: 30px;
-        text-align: center;
-        background: #171717;
-        color: white;
-    }
+  #small-screen-overlay {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    background: #171717;
+    color: white;
+  }
 }
 
 /* Menu */
 
 #menu-overlay {
-    display: none;
-    position: absolute;
-    z-index: 1000;
-    top: 65px;
-    right: 15px;
-    width: 260px;
-    max-height: 75vh;
-    overflow-y: auto;
-    padding: 12px;
-    border-radius: 14px;
-    background: var(--menu-background, #222);
-    color: var(--menu-color, white);
-    box-shadow: 0 10px 35px #0004;
+  display: none;
+  position: absolute;
+  z-index: 1000;
+  top: 65px;
+  right: 15px;
+  width: 260px;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--menu-background, #222);
+  color: var(--menu-color, white);
+  box-shadow: 0 10px 35px #0004;
 }
 
 #menu-overlay.active {
-    display: block;
+  display: block;
 }
 
 .menu-heading {
-    font-size: 12px;
-    font-weight: 700;
-    opacity: .6;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 10px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 10px 8px;
 }
 
 .option {
-    padding: 11px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background .15s;
+  padding: 11px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
 .option:hover {
-    background: #ffffff15;
+  background: #ffffff15;
 }
 
 /* Cloaking */
 
 #cloaking {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 5px;
 }
 
 .cloak-option {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-width: 0;
-    padding: 10px 5px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: #ffffff0b;
-    color: inherit;
-    transition: .15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #ffffff0b;
+  color: inherit;
+  transition: 0.15s ease;
 }
 
 .cloak-option:hover {
-    background: #ffffff18;
-    transform: translateY(-2px);
+  background: #ffffff18;
+  transform: translateY(-2px);
 }
 
 .cloak-option.selected {
-    border-color: #7955ee;
-    background: #7955ee22;
+  border-color: #7955ee;
+  background: #7955ee22;
 }
 
 .cloak-img {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
 }
 
 .cloak-option span {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 11px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
 }
 
 .menu-divider {
-    height: 1px;
-    background: #ffffff20;
-    margin: 12px 0;
+  height: 1px;
+  background: #ffffff20;
+  margin: 12px 0;
 }
 
 #scroll-far-text {
-    position: absolute;
-    font-family: "Comic Sans MS", cursive, sans-serif;
-    font-size: 48px;
-    color: #555555;
-    margin-top: 4000px;
+  position: absolute;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  font-size: 48px;
+  color: #555555;
+  margin-top: 4000px;
 }
 
 /* Games launcher */
 #games-launcher {
-    position: relative;
+  position: relative;
 }
 
 /* Games dropdown */
 #games-panel {
-    position: fixed;
+  position: fixed;
 
-    /* Position is calculated from the gamepad button */
-    top: 0;
-    left: 0;
+  /* Position is calculated from the gamepad button */
+  top: 0;
+  left: 0;
 
-    width: 310px;
-    max-width: calc(100vw - 24px);
-    max-height: 420px;
-    overflow-y: auto;
+  width: 310px;
+  max-width: calc(100vw - 24px);
+  max-height: 420px;
+  overflow-y: auto;
 
-    background: #171717;
-    color: #fff;
-    border: 1px solid #333;
-    border-radius: 13px;
-    padding: 16px;
+  background: #171717;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 13px;
+  padding: 16px;
 
-    z-index: 9999;
+  z-index: 9999;
 
-    display: block;
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 
-    transform: translateY(-8px) scale(0.97);
-    transform-origin: top right;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
 
-    transition:
-        opacity 160ms ease,
-        transform 160ms ease,
-        visibility 160ms ease;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 160ms ease;
 
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
 #games-panel.active {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
 }
 
 .games-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
 }
 
 .games-header h2 {
-    font-size: 19px;
-    margin: 0;
+  font-size: 19px;
+  margin: 0;
 }
 
 .games-header p {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    opacity: 0.5;
-    margin: 5px 0 0;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0.5;
+  margin: 5px 0 0;
 }
 
 #close-games {
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-    padding: 2px 7px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 2px 7px;
 }
 
 #games-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .game-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #333;
-    border-radius: 8px;
-    background: #222;
-    color: white;
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.15s, border-color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    0.15s,
+    border-color 0.15s;
 }
 
 .game-item:hover {
-    background: #303030;
-    border-color: #666;
+  background: #303030;
+  border-color: #666;
 }
 
 .game-item ion-icon {
-    font-size: 20px;
-    color: #aaa;
+  font-size: 20px;
+  color: #aaa;
 }
 
 .games-message {
-    font-size: 12px;
-    opacity: 0.6;
-    text-align: center;
-    padding: 18px 5px;
+  font-size: 12px;
+  opacity: 0.6;
+  text-align: center;
+  padding: 18px 5px;
 }
