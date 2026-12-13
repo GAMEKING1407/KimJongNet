@@ -1,142 +1,185 @@
-import { createServer } from "node:http";
-import path from "node:path";
-import express from "express";
-import wisp from "wisp-server-node";
-import { createProxyMiddleware } from "http-proxy-middleware";
-import { authRouter, attachUser } from "./auth.ts";
-import freekeys from "freekeys";
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const statusEl = document.getElementById("status");
+const trackListEl = document.getElementById("trackList");
 
-const rootDir = path.resolve(import.meta.dirname, "..");
-const musicDir = path.join(rootDir, "music-backend");
+const audio = document.getElementById("audio");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const seekBar = document.getElementById("seekBar");
+const volumeBar = document.getElementById("volumeBar");
+const currentTimeEl = document.getElementById("currentTime");
+const totalTimeEl = document.getElementById("totalTime");
+const playerTitle = document.getElementById("playerTitle");
+const playerArtist = document.getElementById("playerArtist");
+const playerArt = document.getElementById("playerArt");
 
-const app = express();
-const PORT = Number(process.env.PORT) || 8000;
-const MUSIC_PORT = 2010;
+let activeCard = null;
+audio.volume = volumeBar.value;
 
-const { tmdb_key: TMDB_API_KEY } = await freekeys();
-const TMDB_BASE = "https://themoviedb.org";
+function formatTime(sec) {
+  if (!sec || isNaN(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${m}:${s}`;
+}
 
-const musicProc = Bun.spawn(["bun", "run", "index.ts"], {
-  cwd: musicDir,
-  env: { ...process.env, PORT: String(MUSIC_PORT) },
-  stdout: "inherit",
-  stderr: "inherit",
-});
+function getArtUrl(rawUrl) {
+  if (!rawUrl) return "";
+  return `/api/music/art?u=${encodeURIComponent(rawUrl)}`;
+}
 
-process.on("exit", () => musicProc.kill());
-process.on("SIGINT", () => {
-  musicProc.kill();
-  process.exit();
-});
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-app.use((req, _res, next) => {
-  console.log(`${req.method} ${req.url}`);
-  next();
-});
+searchForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const q = searchInput.value.trim();
+  if (!q) return;
 
-app.use(attachUser);
-app.use("/api/auth", authRouter);
+  statusEl.textContent = "Searching...";
+  statusEl.style.display = "block";
+  trackListEl.innerHTML = "";
 
-app.get("/api/embed", async (req, res) => {
   try {
-    const query = String(req.query.query || "").trim();
-    const season = Number(req.query.season) || 1;
-    const episode = Number(req.query.episode) || 1;
+    const res = await fetch(
+      `/api/music/search?q=${encodeURIComponent(q)}&limit=25`,
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
 
-    if (!query) {
-      return res.status(400).json({ error: "Missing query parameter" });
+    // Supports both YTM (data.items) and Tidal (data.tracks)
+    const tracks = Array.isArray(data)
+      ? data
+      : data.items || data.tracks || data.results || [];
+
+    if (!tracks.length) {
+      statusEl.textContent = "No tracks found.";
+      return;
     }
 
-    const response = await fetch(
-      `${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}`
-    );
-    const data = await response.json();
+    statusEl.style.display = "none";
+    renderTracks(tracks, data.source || "ytm");
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = `Search failed (${err.message}). Check that the server is running.`;
+  }
+});
 
-    const match = (data.results || []).find(
-      (item: any) => item.media_type === "movie" || item.media_type === "tv"
-    );
+function renderTracks(tracks, defaultSource) {
+  trackListEl.innerHTML = "";
+  tracks.forEach((track) => {
+    const title = track.title || track.name || "Unknown Title";
+    const artist =
+      Array.isArray(track.artists) && track.artists.length
+        ? track.artists.map((a) => a.name || a).join(", ")
+        : track.artist?.name || track.artist || "Unknown Artist";
+    const duration = track.duration || 0;
+    const source = track.source || defaultSource;
+    const rawArt = track.artwork || track.album?.cover || track.cover || "";
+    const artUrl = getArtUrl(rawArt);
 
-    if (!match) {
-      return res.status(404).json({ error: "No matching movie or TV show found" });
-    }
+    const item = document.createElement("div");
+    item.className = "track-item";
+    item.innerHTML = `
+      <img class="track-art" style="border-radius: 95%" src="${artUrl}" alt="" onerror="this.style.visibility='hidden'" />
+      <div class="track-info">
+        <div class="track-title">${escapeHtml(title)}</div>
+        <div class="track-artist">${escapeHtml(artist)}</div>
+      </div>
+      <div class="track-duration">${formatTime(duration)}</div>
+    `;
 
-    const embedUrl =
-      match.media_type === "movie"
-        ? `https://bingeapi.st{match.id}`
-        : `https://bingeapi.st{match.id}/${season}/${episode}`;
+    item.addEventListener("click", () => {
+      if (activeCard) activeCard.classList.remove("active");
+      item.classList.add("active");
+      activeCard = item;
 
-    res.json({
-      id: match.id,
-      type: match.media_type,
-      title: match.title || match.name,
-      embedUrl,
+      playTrack({
+        id: track.id,
+        source,
+        title,
+        artist,
+        duration,
+        artUrl,
+      });
     });
-  } catch (err) {
-    console.error("TMDB Embed Lookup Error:", err);
-    res.status(500).json({ error: "Failed to generate embed URL" });
+
+    trackListEl.appendChild(item);
+  });
+}
+
+function playTrack({ id, source, title, artist, duration, artUrl }) {
+  playerTitle.textContent = title;
+  playerArtist.textContent = "Loading stream...";
+  playerArt.src = artUrl;
+  playerArt.style.visibility = artUrl ? "visible" : "hidden";
+
+  const params = new URLSearchParams({
+    id: String(id ?? ""),
+    source: source ?? "ytm",
+    title: title ?? "",
+    artist: artist ?? "",
+    duration: String(duration ?? ""),
+  });
+
+  audio.src = `/api/music/stream?${params.toString()}`;
+  audio
+    .play()
+    .then(() => {
+      playerArtist.textContent = artist;
+    })
+    .catch((err) => {
+      console.error("Playback error:", err);
+      playerArtist.textContent = `Playback failed (${err.message})`;
+    });
+}
+
+playPauseBtn.addEventListener("click", () => {
+  if (!audio.src) return;
+  if (audio.paused) {
+    audio.play();
+  } else {
+    audio.pause();
   }
 });
 
-app.get("/api/trending", async (_req, res) => {
-  try {
-    const response = await fetch(
-      `${TMDB_BASE}/trending/all/week?api_key=${TMDB_API_KEY}`
-    );
-    const data = await response.json();
-    res.json(data);
-  } catch (err) {
-    console.error("TMDB Trending Error:", err);
-    res.status(500).json({ error: "Failed to fetch trending titles" });
+audio.addEventListener("play", () => {
+  playPauseBtn.innerHTML = `<ion-icon name="pause"></ion-icon>`;
+});
+
+audio.addEventListener("pause", () => {
+  playPauseBtn.innerHTML = `<ion-icon name="play"></ion-icon>`;
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (!audio.duration) return;
+  seekBar.max = Math.floor(audio.duration);
+  seekBar.value = Math.floor(audio.currentTime);
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+  totalTimeEl.textContent = formatTime(audio.duration);
+});
+
+seekBar.addEventListener("input", () => {
+  audio.currentTime = seekBar.value;
+});
+
+volumeBar.addEventListener("input", () => {
+  audio.volume = volumeBar.value;
+});
+
+window.addEventListener("auth:change", (e) => {
+  const user = e.detail;
+  if (user) {
   }
 });
 
-app.get("/api/search", async (req, res) => {
-  try {
-    const query = String(req.query.query || "").trim();
-    if (!query) {
-      return res.json({ results: [] });
-    }
-
-    const response = await fetch(
-      `${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}`
-    );
-    const data = await response.json();
-    res.json(data);
-  } catch (err) {
-    console.error("TMDB Search Error:", err);
-    res.status(500).json({ error: "Failed to search titles" });
-  }
-});
-
-app.use(
-  createProxyMiddleware({
-    pathFilter: "/api/music",
-    target: `http://127.0.0.1:${MUSIC_PORT}`,
-    changeOrigin: true,
-    on: {
-      proxyReq: (proxyReq, req: any) => {
-        if (req.user) {
-          proxyReq.setHeader("X-User-Id", String(req.user.id));
-          proxyReq.setHeader("X-Username", req.user.username);
-        }
-      },
-    },
-  })
-);
-
-app.use(express.static(rootDir));
-
-app.get("/active", (_req, res) => {
-  res.redirect("/active/");
-});
-
-const server = createServer(app);
-
-server.on("upgrade", (req, socket, head) => {
-  console.log("WebSocket upgrade:", req.url);
-  wisp.routeRequest(req, socket, head);
-});
-
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Unified server running on http://localhost:${PORT}`);
-});
+async function onPlaylistUpdate(updatedPlaylists) {
+  await window.AccountSync.save({ playlists: updatedPlaylists });
+}
