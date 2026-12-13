@@ -14,6 +14,7 @@
         "dotenv": "^18.0.10",
         "express": "^5.3.0",
         "fastify": "^5.12.9",
+        "freekeys": "^0.0.4",
         "http-proxy-middleware": "^4.2.2",
         "sqlite": "^5.1.1",
         "wisp-server-node": "^1.1.8",
@@ -192,6 +193,8 @@
     "find-my-way": ["find-my-way@9.10.2", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-querystring": "^1.0.0", "safe-regex2": "^5.0.0" } }, "sha512-gbLMuTm2FV5QiRh/eM0uhL4nyOvbSqqa2K3mASAtkIqxvY8ZmoLOCLMd2syLWT/SyhrvOR7GPxOKj/kcV6o8bg=="],
 
     "forwarded": ["forwarded@0.2.0", "", {}, "sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow=="],
+
+    "freekeys": ["freekeys@0.0.4", "", {}, "sha512-d/pbi/vDKdohymCdeB82stq08zwxSzOIhkMfmrQFAysrCXyslF2mBNpGFPFilYpZ3a1XL+P9wtFvVmhYk1pYiw=="],
 
     "fresh": ["fresh@2.0.0", "", {}, "sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A=="],
 
