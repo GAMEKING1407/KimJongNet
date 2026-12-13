@@ -88,7 +88,7 @@ function renderTracks(tracks, defaultSource) {
     const item = document.createElement("div");
     item.className = "track-item";
     item.innerHTML = `
-      <img class="track-art" src="${artUrl}" alt="" onerror="this.style.visibility='hidden'" />
+      <img class="track-art" style="border-radius: 95%" src="${artUrl}" alt="" onerror="this.style.visibility='hidden'" />
       <div class="track-info">
         <div class="track-title">${escapeHtml(title)}</div>
         <div class="track-artist">${escapeHtml(artist)}</div>
@@ -151,11 +151,11 @@ playPauseBtn.addEventListener("click", () => {
 });
 
 audio.addEventListener("play", () => {
-  playPauseBtn.textContent = `<ion-icon name="pause"></ion-icon>`;
+  playPauseBtn.innerHTML = `<ion-icon name="pause"></ion-icon>`;
 });
 
 audio.addEventListener("pause", () => {
-  playPauseBtn.textContent = "<ion-icon name="play"></ion-icon>";
+  playPauseBtn.innerHTML = `<ion-icon name="play"></ion-icon>`;
 });
 
 audio.addEventListener("timeupdate", () => {
