@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kim | Music</title>
+  </head>
+  <body>
+    <header>
+      <form class="search-bar" id="searchForm">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search songs, artists, or albums..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <div id="status" class="status">
+        Search for a track to start listening.
+      </div>
+      <div id="trackList" class="track-list"></div>
+    </main>
+
+    <div class="player-bar">
+      <div class="now-playing">
+        <img id="playerArt" src="" alt="" hidden />
+        <div class="track-info">
+          <div class="track-title" id="playerTitle">Not playing</div>
+          <div class="track-artist" id="playerArtist">—</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-buttons">
+          <button class="play-btn" id="playPauseBtn" title="Play/Pause">
+            ▶
+          </button>
+        </div>
+        <div class="progress-wrap">
+          <span id="currentTime">0:00</span>
+          <input
+            type="range"
+            id="seekBar"
+            value="0"
+            min="0"
+            max="100"
+            step="1"
+          />
+          <span id="totalTime">0:00</span>
+        </div>
+      </div>
+
+      <div>
+        <span>Volume</span>
+        <input
+          type="range"
+          id="volumeBar"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.8"
+        />
+      </div>
+    </div>
+
+    <audio id="audio"></audio>
+    <script src="./music.js"></script>
+  </body>
+</html>
