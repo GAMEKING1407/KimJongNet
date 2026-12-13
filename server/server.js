@@ -10,7 +10,6 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 const MUSIC_PORT = 2010;
 
-// 1. Automatically start x8rr/music inside the same Bun runtime
 const musicProc = Bun.spawn(["bun", "run", "index.ts"], {
   cwd: musicDir,
   env: { ...process.env, PORT: String(MUSIC_PORT) },
@@ -18,7 +17,6 @@ const musicProc = Bun.spawn(["bun", "run", "index.ts"], {
   stderr: "inherit",
 });
 
-// Clean up child process when the main server exits
 process.on("exit", () => musicProc.kill());
 process.on("SIGINT", () => {
   musicProc.kill();
@@ -30,7 +28,6 @@ app.use((req, _res, next) => {
   next();
 });
 
-// 2. Proxy /api/music to the internal Fastify instance
 app.use(
   "/api/music",
   createProxyMiddleware({
