@@ -3,7 +3,6 @@ import path from "node:path";
 import express from "express";
 import wisp from "wisp-server-node";
 import { createProxyMiddleware } from "http-proxy-middleware";
-import { authRouter, attachUser } from "./auth.ts";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const musicDir = path.join(rootDir, "music-backend");
@@ -30,9 +29,7 @@ app.use((req, _res, next) => {
   next();
 });
 
-app.use(attachUser);
-app.use("/api/auth", authRouter);
-
+// 2. Proxy /api/music to the internal Fastify instance
 app.use(
   createProxyMiddleware({
     pathFilter: "/api/music",
@@ -65,3 +62,5 @@ server.on("upgrade", (req, socket, head) => {
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Unified server running on http://localhost:${PORT}`);
 });
+
+// the server
