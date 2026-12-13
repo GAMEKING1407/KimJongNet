@@ -173,3 +173,13 @@ seekBar.addEventListener("input", () => {
 volumeBar.addEventListener("input", () => {
   audio.volume = volumeBar.value;
 });
+
+window.addEventListener("auth:change", (e) => {
+  const user = e.detail;
+  if (user) {
+  }
+});
+
+async function onPlaylistUpdate(updatedPlaylists) {
+  await window.AccountSync.save({ playlists: updatedPlaylists });
+}
