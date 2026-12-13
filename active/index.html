@@ -324,7 +324,23 @@
 
     <!-- Main application logic -->
     <script type="module">
-      import cloakOptions from "./json/cloak.json" with { type: "json" };
+      let cloakOptions = [];
+
+      try {
+        const response = await fetch("./json/cloak.json");
+
+        if (!response.ok) {
+          throw new Error(`Cloak JSON returned HTTP ${response.status}`);
+        }
+
+        cloakOptions = await response.json();
+
+        if (!Array.isArray(cloakOptions)) {
+          throw new Error("cloak.json must contain an array");
+        }
+      } catch (error) {
+        console.error("Could not load cloak options:", error);
+      }
 
       // MENU
       const optionsBtn = document.getElementById("options-btn");
@@ -730,6 +746,15 @@
         },
         true,
       );
+
+      console.log("KimJongNet controls initialized");
+
+      console.log({
+        gamesLauncher: !!document.getElementById("games-launcher"),
+        gamesPanel: !!document.getElementById("games-panel"),
+        musicLauncher: !!document.getElementById("music-launcher"),
+        musicPanel: !!document.getElementById("music-panel"),
+      });
     </script>
   </body>
 </html>
