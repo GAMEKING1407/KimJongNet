@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "bun --watch server/server.js",
-    "start": "bun run server/server.js",
+    "start": "bun --watch --hot server/server.js",
     "test": "bun test"
   },
   "repository": {
