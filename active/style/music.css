@@ -22,8 +22,8 @@
   --border: #2a2f3d;
   --text: #f1f5f9;
   --muted: #94a3b8;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent: #112546;
+  --accent-hover: rgb(9, 21, 49);
 }
 
 * {
