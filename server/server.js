@@ -3,6 +3,7 @@ import path from "node:path";
 import express from "express";
 import wisp from "wisp-server-node";
 import { createProxyMiddleware } from "http-proxy-middleware";
+import { authRouter, attachUser } from "./auth.ts"; // <-- Add this
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const musicDir = path.join(rootDir, "music-backend");
@@ -28,11 +29,24 @@ app.use((req, _res, next) => {
   console.log(`${req.method} ${req.url}`);
   next();
 });
+
+app.use(attachUser);
+
+app.use("/api/auth", authRouter);
+
 app.use(
   createProxyMiddleware({
     pathFilter: "/api/music",
     target: `http://127.0.0.1:${MUSIC_PORT}`,
     changeOrigin: true,
+    on: {
+      proxyReq: (proxyReq, req: any) => {
+        if (req.user) {
+          proxyReq.setHeader("X-User-Id", String(req.user.id));
+          proxyReq.setHeader("X-Username", req.user.username);
+        }
+      },
+    },
   }),
 );
 
@@ -52,3 +66,5 @@ server.on("upgrade", (req, socket, head) => {
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Unified server running on http://localhost:${PORT}`);
 });
+
+// the server
