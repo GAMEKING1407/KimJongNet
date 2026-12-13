@@ -151,11 +151,11 @@ playPauseBtn.addEventListener("click", () => {
 });
 
 audio.addEventListener("play", () => {
-  playPauseBtn.textContent = "⏸";
+  playPauseBtn.textContent = `<ion-icon name="pause"></ion-icon>`;
 });
 
 audio.addEventListener("pause", () => {
-  playPauseBtn.textContent = "▶";
+  playPauseBtn.textContent = "<ion-icon name="play"></ion-icon>";
 });
 
 audio.addEventListener("timeupdate", () => {
