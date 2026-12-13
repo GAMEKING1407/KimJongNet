@@ -14,7 +14,81 @@ const playerArtist = document.getElementById("playerArtist");
 const playerArt = document.getElementById("playerArt");
 
 let activeCard = null;
+let likedTracks = [];
+let showingLibrary = false;
+
 audio.volume = volumeBar.value;
+
+// Support both standalone page and iframe inside main shell
+const getSync = () => window.AccountSync || window.parent?.AccountSync;
+
+// Inject Liked Songs button next to search form
+const libBtn = document.createElement("button");
+libBtn.type = "button";
+libBtn.textContent = "♥ Liked (0)";
+Object.assign(libBtn.style, {
+  background: "#1c1c1c",
+  color: "#e5e5e5",
+  border: "1px solid #2e2e2e",
+  borderRadius: "8px",
+  padding: "8px 12px",
+  cursor: "pointer",
+  marginLeft: "8px",
+  fontSize: "13px",
+});
+searchForm.appendChild(libBtn);
+
+libBtn.addEventListener("click", () => {
+  showingLibrary = !showingLibrary;
+  if (showingLibrary) {
+    libBtn.style.borderColor = "#ff6b6b";
+    if (!likedTracks.length) {
+      trackListEl.innerHTML = "";
+      statusEl.textContent = getSync()?.getUser()
+        ? "No liked songs yet. Click ♥ on any track to save it."
+        : "Sign in to save and sync your liked songs.";
+      statusEl.style.display = "block";
+    } else {
+      statusEl.style.display = "none";
+      renderTracks(likedTracks, "ytm");
+    }
+  } else {
+    libBtn.style.borderColor = "#2e2e2e";
+    trackListEl.innerHTML = "";
+  }
+});
+
+function updateLibBadge() {
+  libBtn.textContent = `♥ Liked (${likedTracks.length})`;
+}
+
+function isLiked(trackId) {
+  return likedTracks.some((t) => String(t.id) === String(trackId));
+}
+
+async function toggleLike(trackObj, btnEl) {
+  const sync = getSync();
+  if (!sync?.getUser()) {
+    alert("Please sign in first to save songs to your account.");
+    return;
+  }
+
+  if (isLiked(trackObj.id)) {
+    likedTracks = likedTracks.filter(
+      (t) => String(t.id) !== String(trackObj.id),
+    );
+    btnEl.textContent = "♡";
+    btnEl.style.color = "#888";
+  } else {
+    likedTracks.unshift(trackObj);
+    btnEl.textContent = "♥";
+    btnEl.style.color = "#ff6b6b";
+  }
+
+  updateLibBadge();
+  if (showingLibrary) renderTracks(likedTracks, "ytm");
+  await onPlaylistUpdate(likedTracks);
+}
 
 function formatTime(sec) {
   if (!sec || isNaN(sec)) return "0:00";
@@ -27,6 +101,7 @@ function formatTime(sec) {
 
 function getArtUrl(rawUrl) {
   if (!rawUrl) return "";
+  if (rawUrl.startsWith("/api/music/art")) return rawUrl;
   return `/api/music/art?u=${encodeURIComponent(rawUrl)}`;
 }
 
@@ -43,6 +118,8 @@ searchForm.addEventListener("submit", async (e) => {
   const q = searchInput.value.trim();
   if (!q) return;
 
+  showingLibrary = false;
+  libBtn.style.borderColor = "#2e2e2e";
   statusEl.textContent = "Searching...";
   statusEl.style.display = "block";
   trackListEl.innerHTML = "";
@@ -54,7 +131,6 @@ searchForm.addEventListener("submit", async (e) => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
 
-    // Supports both YTM (data.items) and Tidal (data.tracks)
     const tracks = Array.isArray(data)
       ? data
       : data.items || data.tracks || data.results || [];
@@ -84,6 +160,7 @@ function renderTracks(tracks, defaultSource) {
     const source = track.source || defaultSource;
     const rawArt = track.artwork || track.album?.cover || track.cover || "";
     const artUrl = getArtUrl(rawArt);
+    const liked = isLiked(track.id);
 
     const item = document.createElement("div");
     item.className = "track-item";
@@ -93,8 +170,18 @@ function renderTracks(tracks, defaultSource) {
         <div class="track-title">${escapeHtml(title)}</div>
         <div class="track-artist">${escapeHtml(artist)}</div>
       </div>
+      <button type="button" class="like-btn" title="Save to Liked" style="background:none;border:none;font-size:17px;cursor:pointer;padding:4px 10px;color:${liked ? "#ff6b6b" : "#888"};">${liked ? "♥" : "♡"}</button>
       <div class="track-duration">${formatTime(duration)}</div>
     `;
+
+    const likeBtn = item.querySelector(".like-btn");
+    likeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleLike(
+        { id: track.id, source, title, artist, duration, artwork: rawArt },
+        likeBtn,
+      );
+    });
 
     item.addEventListener("click", () => {
       if (activeCard) activeCard.classList.remove("active");
@@ -174,12 +261,36 @@ volumeBar.addEventListener("input", () => {
   audio.volume = volumeBar.value;
 });
 
-window.addEventListener("auth:change", (e) => {
-  const user = e.detail;
-  if (user) {
+// Sync state on login/logout (works both standalone and inside parent iframe)
+function handleAuthUser(user) {
+  likedTracks = Array.isArray(user?.data?.playlists) ? user.data.playlists : [];
+  updateLibBadge();
+  if (showingLibrary) {
+    if (likedTracks.length) {
+      statusEl.style.display = "none";
+      renderTracks(likedTracks, "ytm");
+    } else {
+      trackListEl.innerHTML = "";
+      statusEl.textContent = user
+        ? "No liked songs yet."
+        : "Sign in to save and sync your liked songs.";
+      statusEl.style.display = "block";
+    }
   }
-});
+}
+
+window.addEventListener("auth:change", (e) => handleAuthUser(e.detail));
+if (window.parent && window.parent !== window) {
+  window.parent.addEventListener("auth:change", (e) =>
+    handleAuthUser(e.detail),
+  );
+}
+
+// Hydrate immediately if already logged in before music.js loaded
+const existingUser = getSync()?.getUser();
+if (existingUser) handleAuthUser(existingUser);
 
 async function onPlaylistUpdate(updatedPlaylists) {
-  await window.AccountSync.save({ playlists: updatedPlaylists });
+  const sync = getSync();
+  if (sync) await sync.save({ playlists: updatedPlaylists });
 }
