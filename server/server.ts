@@ -66,3 +66,5 @@ server.on("upgrade", (req, socket, head) => {
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Unified server running on http://localhost:${PORT}`);
 });
+
+// the server
