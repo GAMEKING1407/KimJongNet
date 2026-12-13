@@ -30,6 +30,7 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "fastify": "^5.12.9",
+    "freekeys": "^0.0.4",
     "http-proxy-middleware": "^4.2.2",
     "sqlite": "^5.1.1",
     "wisp-server-node": "^1.1.8"
