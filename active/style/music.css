@@ -154,3 +154,31 @@
 #music-panel .volume-control {
   margin-top: 8px;
 }
+
+/* Restore browser toolbar buttons */
+#controls {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+#controls #games-launcher,
+#controls #music-launcher {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Music panel */
+#music-panel {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+}
+
+#music-panel.active {
+  display: flex;
+}
