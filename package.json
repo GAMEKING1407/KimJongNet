@@ -4,8 +4,8 @@
   "description": "the best thing ever",
   "main": "index.js",
   "scripts": {
-    "dev": "bun --watch server/server.js",
-    "start": "bun --watch --hot server/server.js",
+    "dev": "bun --watch server/server.ts",
+    "start": "bun --watch --hot server/server.ts",
     "test": "bun test"
   },
   "repository": {

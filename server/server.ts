@@ -3,9 +3,11 @@ import path from "node:path";
 import express from "express";
 import wisp from "wisp-server-node";
 import { createProxyMiddleware } from "http-proxy-middleware";
+import { authRouter, attachUser } from "./auth.ts"; // <-- Add this
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const musicDir = path.join(rootDir, "music-backend");
+
 const app = express();
 const PORT = process.env.PORT || 8000;
 const MUSIC_PORT = 2010;
@@ -28,11 +30,23 @@ app.use((req, _res, next) => {
   next();
 });
 
+app.use(attachUser);
+
+app.use("/api/auth", authRouter);
+
 app.use(
-  "/api/music",
   createProxyMiddleware({
+    pathFilter: "/api/music",
     target: `http://127.0.0.1:${MUSIC_PORT}`,
     changeOrigin: true,
+    on: {
+      proxyReq: (proxyReq, req: any) => {
+        if (req.user) {
+          proxyReq.setHeader("X-User-Id", String(req.user.id));
+          proxyReq.setHeader("X-Username", req.user.username);
+        }
+      },
+    },
   }),
 );
 
