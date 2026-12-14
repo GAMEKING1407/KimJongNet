@@ -18,9 +18,7 @@ Request a feature if you want by opening a something (i forgor what it's called)
 
 If you want to contribute- open a PR.
 
-
 ## notes
-
 
 PLEASE DON'T STEAL MY CODE
 
