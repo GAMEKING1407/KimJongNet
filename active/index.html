@@ -326,7 +326,7 @@
           }),
         );
 
-        setCloak(`assets/${option.icon}`, name);
+        setCloak(`assets/cloaking/${option.icon}`, name);
 
         updateSelected(button);
       }
@@ -348,7 +348,7 @@
         const img = document.createElement("img");
 
         img.className = "cloak-img";
-        img.src = `assets/${option.icon}`;
+        img.src = `assets/cloaking/${option.icon}`;
         img.alt = "";
 
         const label = document.createElement("span");
@@ -385,7 +385,7 @@
 
           const name = validOption.name ?? validOption.title;
 
-          setCloak(`assets/${validOption.icon}`, name);
+          setCloak(`assets/cloaking/${validOption.icon}`, name);
 
           const button = [...cloakSect.children].find(
             (btn) => btn.querySelector("span")?.textContent === name,
@@ -635,5 +635,7 @@
         window.location.href = "/";
       });
     </script>
+
+    <script src="account-ui.js"></script>
   </body>
 </html>
