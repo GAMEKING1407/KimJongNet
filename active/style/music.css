@@ -255,3 +255,7 @@ input[type="range"] {
   accent-color: var(--accent);
   cursor: pointer;
 }
+
+ion-icon {
+  color: var(--text);
+}
