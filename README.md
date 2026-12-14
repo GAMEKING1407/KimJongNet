@@ -2,4 +2,32 @@
 
 the best thing ever
 
-![Kim Jong Un in all his majesty](https://github.com/GAMEKING1407/KimJongNet/raw/main/active/assets/kim.png "Kim")
+## Includes
+
+* Ai (soon)
+
+* music
+
+* A proxy
+
+* games
+
+## Requests
+
+Request a feature if you want by opening a something (i forgor what it's called)
+
+If you want to contribute- open a PR.
+
+
+## notes
+
+
+PLEASE DON'T STEAL MY CODE
+
+I really worked hard on it-
+
+## CREDITS
+
+music- [x8rr/music](https://github.com/x8rr/music)
+
+proxy- [rhenryw/UV-Static-2.0](https://github.com/rhenryw/UV-Static-2.0)
