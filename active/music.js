@@ -70,10 +70,6 @@ function getTitle(track) {
   return track.title || track.name || "Unknown Title";
 }
 
-// --------------------------------------------------
-// LOOP
-// --------------------------------------------------
-
 function updateLoopUI() {
   if (!loopBtn) return;
 
@@ -107,9 +103,7 @@ loopBtn?.addEventListener("click", () => {
   updateLoopUI();
 });
 
-// --------------------------------------------------
 // SHUFFLE
-// --------------------------------------------------
 
 function updateShuffleUI() {
   const shuffleBtn = document.getElementById("shuffleBtn");
@@ -129,10 +123,6 @@ document.getElementById("shuffleBtn")?.addEventListener("click", () => {
 });
 
 updateShuffleUI();
-
-// --------------------------------------------------
-// TRACK NAVIGATION
-// --------------------------------------------------
 
 function getNextTrackIndex() {
   if (!currentTrackList.length) return -1;
@@ -170,7 +160,6 @@ function nextTrack() {
 function previousTrack() {
   if (!currentTrackList.length) return;
 
-  // Restart current track if it has played for more than 3 seconds.
   if (audio.currentTime > 3) {
     audio.currentTime = 0;
     return;
@@ -185,19 +174,11 @@ function previousTrack() {
   playTrackAt(index);
 }
 
-// Existing HTML can optionally have these buttons:
-// <button id="previousBtn">Previous</button>
-// <button id="nextBtn">Next</button>
-
 document
   .getElementById("previousBtn")
   ?.addEventListener("click", previousTrack);
 
 document.getElementById("nextBtn")?.addEventListener("click", nextTrack);
-
-// --------------------------------------------------
-// SEARCH
-// --------------------------------------------------
 
 searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -245,9 +226,6 @@ searchForm.addEventListener("submit", async (event) => {
   }
 });
 
-// --------------------------------------------------
-// RENDER TRACKS
-// --------------------------------------------------
 
 function renderTracks(tracks, defaultSource = "ytm") {
   trackListEl.innerHTML = "";
@@ -303,10 +281,6 @@ function renderTracks(tracks, defaultSource = "ytm") {
   });
 }
 
-// --------------------------------------------------
-// PLAY TRACK BY INDEX
-// --------------------------------------------------
-
 function playTrackAt(index) {
   if (index < 0 || index >= currentTrackList.length) {
     return;
@@ -345,10 +319,6 @@ function playTrackAt(index) {
   });
 }
 
-// --------------------------------------------------
-// PLAYBACK
-// --------------------------------------------------
-
 function playTrack({ id, source, title, artist, duration, artUrl }) {
   playerTitle.textContent = title;
   playerArtist.textContent = "Loading stream...";
@@ -385,10 +355,6 @@ function playTrack({ id, source, title, artist, duration, artUrl }) {
     });
 }
 
-// --------------------------------------------------
-// PLAY / PAUSE
-// --------------------------------------------------
-
 playPauseBtn.addEventListener("click", async () => {
   if (!audio.src) return;
 
@@ -419,10 +385,6 @@ audio.addEventListener("error", () => {
   playerArtist.textContent = "Unable to load audio.";
 });
 
-// --------------------------------------------------
-// AUTO ADVANCE
-// --------------------------------------------------
-
 audio.addEventListener("ended", () => {
   if (loopMode === "one") return;
 
@@ -434,10 +396,6 @@ audio.addEventListener("ended", () => {
     playerArtist.textContent = "Finished playing";
   }
 });
-
-// --------------------------------------------------
-// SEEK BAR
-// --------------------------------------------------
 
 audio.addEventListener("loadedmetadata", () => {
   if (!Number.isFinite(audio.duration)) return;
@@ -460,17 +418,9 @@ seekBar.addEventListener("input", () => {
   audio.currentTime = Number(seekBar.value);
 });
 
-// --------------------------------------------------
-// VOLUME
-// --------------------------------------------------
-
 volumeBar.addEventListener("input", () => {
   audio.volume = Number(volumeBar.value);
 });
-
-// --------------------------------------------------
-// KEYBOARD SHORTCUTS
-// --------------------------------------------------
 
 document.addEventListener("keydown", (event) => {
   const tag = event.target.tagName;
@@ -518,9 +468,6 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// --------------------------------------------------
-// ACCOUNT SYNC
-// --------------------------------------------------
 
 window.addEventListener("auth:change", (event) => {
   const user = event.detail;
