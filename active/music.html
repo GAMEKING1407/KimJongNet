@@ -3,9 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Kim | Music</title>
+
+    <meta name="theme-color" content="#171717" />
+    <meta name="description" content="KimJongNet Music player." />
+
     <link rel="stylesheet" href="style/music.css" />
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
   </head>
+
   <body>
     <header>
       <form class="search-bar" id="searchForm">
@@ -16,6 +27,7 @@
           autocomplete="off"
           required
         />
+
         <button type="submit">Search</button>
       </form>
     </header>
@@ -24,26 +36,51 @@
       <div id="status" class="status">
         Search for a track to start listening.
       </div>
+
       <div id="trackList" class="track-list"></div>
     </main>
 
     <div class="player-bar">
+      <!-- Now Playing -->
       <div class="now-playing">
         <img id="playerArt" src="" alt="" hidden />
+
         <div class="track-info">
           <div class="track-title" id="playerTitle">Not playing</div>
+
           <div class="track-artist" id="playerArtist">—</div>
         </div>
       </div>
 
+      <!-- Music Controls -->
       <div class="music-controls">
         <div class="control-buttons">
-          <button class="play-btn" id="playPauseBtn" title="Play/Pause">
+          <button id="shuffleBtn" title="Shuffle: Off" type="button">
+            <ion-icon name="shuffle-outline"></ion-icon>
+          </button>
+
+          <button id="previousBtn" title="Previous track" type="button">
+            <ion-icon name="play-skip-back-outline"></ion-icon>
+          </button>
+
+          <button
+            class="play-btn"
+            id="playPauseBtn"
+            title="Play/Pause"
+            type="button"
+          >
             <ion-icon name="play-outline"></ion-icon>
           </button>
+
+          <button id="nextBtn" title="Next track" type="button">
+            <ion-icon name="play-skip-forward-outline"></ion-icon>
+          </button>
         </div>
+
+        <!-- Progress -->
         <div class="progress-wrap">
           <span id="currentTime">0:00</span>
+
           <input
             type="range"
             id="seekBar"
@@ -52,12 +89,20 @@
             max="100"
             step="1"
           />
+
           <span id="totalTime">0:00</span>
         </div>
       </div>
 
-      <div>
-        <span>Volume</span>
+      <!-- Loop -->
+      <button id="loopBtn" title="Loop: Off" type="button">
+        <ion-icon name="repeat-outline"></ion-icon>
+      </button>
+
+      <!-- Volume -->
+      <div class="volume-control">
+        <ion-icon name="volume-medium-outline"></ion-icon>
+
         <input
           type="range"
           id="volumeBar"
@@ -68,6 +113,7 @@
         />
       </div>
 
+      <!-- Attribution -->
       <div id="advert">
         Built on
         <a
@@ -79,8 +125,10 @@
       </div>
     </div>
 
-    <audio id="audio"></audio>
+    <!-- Audio Engine -->
+    <audio id="audio" preload="none"></audio>
 
+    <!-- Scripts -->
     <script src="./music.js"></script>
     <script src="/active/account-ui.js"></script>
   </body>
