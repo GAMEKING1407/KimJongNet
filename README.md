@@ -28,7 +28,7 @@ I really worked hard on it-
 
 music- [x8rr/music](https://github.com/x8rr/music)
 
-proxy- [rhenryw/UV-Static-2.0](https://github.com/rhenryw/UV-Static-2.0)
+browser base- [rhenryw/UV-Static-2.0](https://github.com/rhenryw/UV-Static-2.0)
 
 games- me (see [games.json](https://github.com/GAMEKING1407/KimJongNet/blob/main/active/json/games.json))
 
