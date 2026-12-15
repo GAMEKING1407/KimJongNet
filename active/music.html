@@ -46,7 +46,6 @@
     </main>
 
     <div class="player-bar">
-      <!-- Now Playing -->
       <div class="now-playing">
         <img id="playerArt" src="" alt="" hidden />
 
@@ -57,8 +56,7 @@
         </div>
       </div>
 
-      <!-- Music Controls -->
-      <div class="music-controls">
+\      <div class="music-controls">
         <div class="control-buttons">
           <button id="shuffleBtn" title="Shuffle: Off" type="button">
             <ion-icon name="shuffle-outline"></ion-icon>
@@ -82,7 +80,6 @@
           </button>
         </div>
 
-        <!-- Progress -->
         <div class="progress-wrap">
           <span id="currentTime">0:00</span>
 
@@ -99,12 +96,10 @@
         </div>
       </div>
 
-      <!-- Loop -->
       <button id="loopBtn" title="Loop: Off" type="button">
         <ion-icon name="repeat-outline"></ion-icon>
       </button>
 
-      <!-- Volume -->
       <div class="volume-control">
         <ion-icon name="volume-medium-outline"></ion-icon>
 
@@ -118,7 +113,6 @@
         />
       </div>
 
-      <!-- Attribution -->
       <div id="advert">
         Built on
         <a
@@ -130,10 +124,8 @@
       </div>
     </div>
 
-    <!-- Audio Engine -->
     <audio id="audio" preload="none"></audio>
 
-    <!-- Scripts -->
     <script src="./music.js"></script>
     <script src="/active/account-ui.js"></script>
   </body>
