@@ -8,7 +8,7 @@ the best thing ever
 
 * music
 
-* A proxy
+* A browser
 
 * games
 
