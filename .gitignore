@@ -4,3 +4,5 @@ node_modules/
 users.db
 
 music-backend/data/
+
+private/.env
