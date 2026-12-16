@@ -1,12 +1,12 @@
-# Contributing to *KIMJONGNET*
+# Contributing to *KimJongNet*
 
-Thanks for wanting to help!
+Thanks for wanting to help improve **KimJongNet**! Whether you are adding new games or building features, follow the steps below to submit your changes.
 
-## How to add games!
+## How to Add Games
 
-1. First, get a game link—make sure the link is just the game (no ads or extra UI).
-2. Second, edit [`active/json/games.json`]([https://github.com/gameking1407/kimjongnet](https://github.com/GAMEKING1407/KimJongNet/blob/main/active/json/games.json)) (click the pencil icon on GitHub to fork and edit it).
-3. Make sure you add the JSON in this exact structure (and don't forget the comma after the previous game!):
+1. **Find a clean game link:** Make sure the URL loads the game directly without extra wrappers or intrusive ads.
+2. **Edit the games list:** Open [`active/json/games.json`](https://github.com/GAMEKING1407/KimJongNet/blob/main/active/json/games.json) and click the pencil icon (Edit this file) to automatically create a fork.
+3. **Add your game entry:** Append your game using this exact JSON format (remember to add a comma `,` after the previous closing brace `}`):
 
 ```json
   {
@@ -15,32 +15,28 @@ Thanks for wanting to help!
   }
 ```
 
-4. Commit your changes and open a **Pull Request (PR)**!
+4. **Submit your changes:** Commit the update and open a **Pull Request (PR)** targeting the `main` branch.
 
-## Other
+## Contributing Code & Features
 
-If you want to add more code or new features, [Fork this Repo](https://github.com/GAMEKING1407/KimJongNet/fork) and run these commands:
-
-1. **Clone Locally:**
+1. **[Fork this repository](https://github.com/GAMEKING1407/KimJongNet/fork)** to your own GitHub account.
+2. **Clone your fork locally:**
    ```bash
-   git clone https://github.com/GAMEKING1407/KimJongNet
+   git clone https://github.com
    cd KimJongNet
    ```
-
-2. **Install dependencies:**
+3. **Install dependencies using Bun:**
    ```bash
    bun install
    ```
-
-3. **Create a new branch** for your feature or fix:
+4. **Create a new branch** for your feature or bug fix:
    ```bash
    git checkout -b feature/your-feature-name
    ```
+5. **Test locally** using `bun run start` to make sure everything works cleanly without console or server errors.
+6. **Push and open a Pull Request:** Push your branch to your fork and submit a PR to `GAMEKING1407/KimJongNet`.
 
-4. **Make your changes and test locally** to ensure everything runs without errors.
+## Guidelines & License
 
-5. **Push your branch and open a Pull Request** against the `main` branch of `GAMEKING1407/KimJongNet`.
-
-## Rules
-
-* Don't rebrand my site without permission.
+* **Give Credit:** If you fork or host your own version of this project, please credit **GAMEKING1407/KimJongNet** and keep your changes open-source under the terms of the **AGPL-3.0 License**.
+* **Keep PRs Focused:** Submit separate pull requests for unrelated features or game additions so they are easier to review.
