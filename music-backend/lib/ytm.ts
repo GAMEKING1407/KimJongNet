@@ -695,14 +695,7 @@ export function resolveYtDlpPath(): Promise<string | null> {
   if (!ytDlpPathPromise) {
     ytDlpPathPromise = (async () => {
       const candidates = [
-<<<<<<< HEAD
-        process.env.YT_DLP_PATH,
-        `${import.meta.dir}/../yt-dlp.exe`,
-        "./music-backend/yt-dlp.exe",
-        "./yt-dlp.exe",
-=======
         process.env.YT_DLP_PATH, `${import.meta.dir}/../yt-dlp.exe`, "./music-backend/yt-dlp.exe",
->>>>>>> 33b317ac9a935d2b5e02aee25f1b820ab200df39
         "/usr/local/bin/yt-dlp",
         "/usr/bin/yt-dlp",
       ].filter((p): p is string => !!p);
