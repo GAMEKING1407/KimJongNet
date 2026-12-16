@@ -23,7 +23,7 @@ If you want to add more code or new features, [Fork this Repo](https://github.co
 
 1. **Clone Locally:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/GAMEKING1407/KimJongNet
    cd KimJongNet
    ```
 
