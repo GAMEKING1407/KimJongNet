@@ -7,7 +7,7 @@ const stockSW = "/active/uv/sw.js";
 /**
  * List of hostnames that are allowed to run serviceworkers on http://
  */
-const swAllowedHostnames = ["localhost", "127.0.0.1"];
+const swAllowedHostnames = ["localhost", "127.0.0.1", "onrender.com", "github.dev", "githubusercontent.com", "github.io", "githubusercontent.dev", "github.dev"];
 
 /**
  * Global util

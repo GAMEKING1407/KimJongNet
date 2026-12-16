@@ -14,10 +14,11 @@ const MUSIC_PORT = 2010;
 
 const musicProc = Bun.spawn(["bun", "run", "index.ts"], {
   cwd: musicDir,
-  env: { ...process.env, PORT: String(MUSIC_PORT) },
+  env: { ...process.env, PORT: String(MUSIC_PORT), HOST: "127.0.0.1" },
   stdout: "inherit",
   stderr: "inherit",
 });
+
 
 process.on("exit", () => musicProc.kill());
 process.on("SIGINT", () => {
