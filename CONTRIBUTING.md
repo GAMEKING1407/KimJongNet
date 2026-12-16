@@ -1,6 +1,6 @@
 # Contributing to *KimJongNet*
 
-Thanks for wanting to help improve **KimJongNet**! Whether you are adding new games or building features, follow the steps below to submit your changes.
+Thanks for wanting to help improve **KimJongNet**!
 
 ## How to Add Games
 
@@ -19,22 +19,25 @@ Thanks for wanting to help improve **KimJongNet**! Whether you are adding new ga
 
 ## Contributing Code & Features
 
-1. **[Fork this repository](https://github.com/GAMEKING1407/KimJongNet/fork)** to your own GitHub account.
-2. **Clone your fork locally:**
+1. **Make sure you have bun installed**
+
+2. **[Fork this repository](https://github.com/GAMEKING1407/KimJongNet/fork)** to your own GitHub account.
+
+3. **Clone your fork locally:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/gameking1407/kimjongnet
    cd KimJongNet
    ```
-3. **Install dependencies using Bun:**
+4. **Install dependencies using Bun:**
    ```bash
    bun install
    ```
-4. **Create a new branch** for your feature or bug fix:
+5. **Create a new branch** for your feature or bug fix:
    ```bash
    git checkout -b feature/your-feature-name
    ```
-5. **Test locally** using `bun run start` to make sure everything works cleanly without console or server errors.
-6. **Push and open a Pull Request:** Push your branch to your fork and submit a PR to `GAMEKING1407/KimJongNet`.
+6. **Test locally** using `bun run start` to make sure everything works cleanly without console or server errors.
+7. **Push and open a Pull Request:** Push your branch to your fork and submit a PR to `GAMEKING1407/KimJongNet`.
 
 ## Guidelines & License
 
