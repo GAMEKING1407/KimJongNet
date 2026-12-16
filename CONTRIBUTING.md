@@ -4,13 +4,9 @@ Thanks for wanting to help!
 
 ## How to add games!
 
-After opening a pull request-
-
-1. First, get a game link- make sure the link is just the game- no ads or other UI
-
-2. Second, add it to <code>active/json/games.json</code>
-
-3. Then make sure you have the json in this structure.
+1. First, get a game link—make sure the link is just the game (no ads or extra UI).
+2. Second, edit [`active/json/games.json`]([https://github.com/gameking1407/kimjongnet](https://github.com/GAMEKING1407/KimJongNet/blob/main/active/json/games.json)) (click the pencil icon on GitHub to fork and edit it).
+3. Make sure you add the JSON in this exact structure (and don't forget the comma after the previous game!):
 
 ```json
   {
@@ -19,25 +15,31 @@ After opening a pull request-
   }
 ```
 
+4. Commit your changes and open a **Pull Request (PR)**!
+
 ## Other
 
-If you just want to add more code- run these commands in VS CODE or [Fork this Repo](https://github.com/gAMEKING1407/KimJongNet/fork)
+If you want to add more code or new features, [Fork this Repo](https://github.com/GAMEKING1407/KimJongNet/fork) and run these commands:
 
-1. **Clone Locally**
-2. 
+1. **Clone Locally:**
    ```bash
-   git clone https://github.com/GAMEKING1407/KimJongNet
+   git clone https://github.com
    cd KimJongNet
    ```
-3. **Install dependencies:**
 
+2. **Install dependencies:**
    ```bash
    bun install
    ```
-4. **Create a new branch** for your feature or fix:
+
+3. **Create a new branch** for your feature or fix:
    ```bash
    git checkout -b feature/your-feature-name
    ```
+
+4. **Make your changes and test locally** to ensure everything runs without errors.
+
+5. **Push your branch and open a Pull Request** against the `main` branch of `GAMEKING1407/KimJongNet`.
 
 ## Rules
 
