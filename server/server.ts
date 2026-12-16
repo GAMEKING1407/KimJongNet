@@ -5,6 +5,14 @@ import wisp from "wisp-server-node";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import { authRouter, attachUser } from "./auth.ts";
 
+import fs from "node:fs";
+
+console.log("YT_DLP_PATH:", process.env.YT_DLP_PATH);
+console.log(
+  "yt-dlp exists:",
+  fs.existsSync(process.env.YT_DLP_PATH || "")
+);
+
 const rootDir = path.resolve(import.meta.dirname, "..");
 const musicDir = path.join(rootDir, "music-backend");
 
