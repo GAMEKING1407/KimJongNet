@@ -14,7 +14,7 @@ the best thing ever
 
 ## Requests
 
-Request a feature if you want by opening a something (i forgor what it's called)
+Request a feature if you want by opening an issue
 
 If you want to contribute- open a PR.
 
