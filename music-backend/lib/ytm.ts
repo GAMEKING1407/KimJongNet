@@ -605,7 +605,7 @@ export function resolveYtDlpPath(): Promise<string | null> {
   if (!ytDlpPathPromise) {
     ytDlpPathPromise = (async () => {
       const candidates = [
-        process.env.YT_DLP_PATH,
+        process.env.YT_DLP_PATH, `${import.meta.dir}/../yt-dlp.exe`, "./music-backend/yt-dlp.exe",
         "/usr/local/bin/yt-dlp",
         "/usr/bin/yt-dlp",
       ].filter((p): p is string => !!p);
@@ -961,3 +961,4 @@ export function ytmCachedFile(id: string): Promise<string | null> {
 export function ytmCacheDir(): string {
   return CACHE_DIR;
 }
+
