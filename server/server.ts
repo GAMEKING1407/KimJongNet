@@ -12,9 +12,15 @@ const app = express();
 const PORT = Number(process.env.PORT) || 8000;
 const MUSIC_PORT = 2010;
 
+const musicBin = path.join(musicDir, "bin");
 const musicProc = Bun.spawn(["bun", "run", "index.ts"], {
   cwd: musicDir,
-  env: { ...process.env, PORT: String(MUSIC_PORT), HOST: "127.0.0.1" },
+  env: {
+    ...process.env,
+    PORT: String(MUSIC_PORT),
+    HOST: "127.0.0.1",
+    PATH: `${musicBin}:${process.env.PATH ?? ""}`,
+  },
   stdout: "inherit",
   stderr: "inherit",
 });
