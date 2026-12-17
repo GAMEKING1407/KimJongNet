@@ -25,8 +25,16 @@ jobs:
           ' active/json/games.json)
 
           COUNT=$(echo "$REMAINING" | jq 'length')
+
           if [ "$COUNT" -eq 0 ]; then
-            echo "All games have been picked!"
+            echo "All games have been picked! Resetting history..."
+            echo "[]" > active/json/picked.json
+            REMAINING=$(jq -c '.' active/json/games.json)
+            COUNT=$(echo "$REMAINING" | jq 'length')
+          fi
+
+          if [ "$COUNT" -eq 0 ]; then
+            echo "games.json is empty!"
             exit 0
           fi
 
