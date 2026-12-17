@@ -18,10 +18,8 @@ jobs:
       - name: Pick an unplayed game
         id: picker
         run: |
-          # Create picked.json if it doesn't exist yet
           [ -f active/json/picked.json ] || echo "[]" > active/json/picked.json
 
-          # Filter games.json to exclude names already listed in picked.json
           REMAINING=$(jq -c --slurpfile picked active/json/picked.json '
             [ .[] | select(.name as $n | ($picked[0] | index($n)) | not) ]
           ' active/json/games.json)
@@ -32,11 +30,9 @@ jobs:
             exit 0
           fi
 
-          # Pick a random game from the remaining list
           INDEX=$(( RANDOM % COUNT ))
           GAME=$(echo "$REMAINING" | jq -r --argjson idx "$INDEX" '.[$idx].name')
 
-          # Record the picked game in picked.json (leaves games.json untouched)
           jq --arg game "$GAME" '. + [$game]' active/json/picked.json > tmp.json && mv tmp.json active/json/picked.json
 
           echo "Today's game is: $GAME"
