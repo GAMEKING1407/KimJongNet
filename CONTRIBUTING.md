@@ -21,25 +21,25 @@ Thanks for wanting to help improve **KimJongNet**!
 
 1. **Make sure you have bun installed**
 
-2. **[Fork this repository](https://github.com/GAMEKING1407/KimJongNet/fork)** to your own GitHub account.
 
-3. **Clone your fork locally:**
+2. **Clone your fork locally:**
    ```bash
    git clone https://github.com/gameking1407/kimjongnet
    cd KimJongNet
    ```
-4. **Install dependencies using Bun:**
+3. **Install dependencies using Bun:**
    ```bash
    bun install
    ```
-5. **Create a new branch** for your feature or bug fix:
+4. **Create a new branch** for your feature or bug fix:
    ```bash
    git checkout -b feature/your-feature-name
    ```
-6. **Test locally** using `bun run start` to make sure everything works cleanly without console or server errors.
-7. **Push and open a Pull Request:** Push your branch to your fork and submit a PR to `GAMEKING1407/KimJongNet`.
+5. **Test locally** using `bun run start` to make sure everything works cleanly without console or server errors.
+6. **Push and open a Pull Request:** Push your branch to your fork and submit a PR to `GAMEKING1407/KimJongNet`.
 
 ## Guidelines & License
 
 * **Give Credit:** If you fork or host your own version of this project, please credit **GAMEKING1407/KimJongNet** and keep your changes open-source under the terms of the **AGPL-3.0 License**.
+
 * **Keep PRs Focused:** Submit separate pull requests for unrelated features or game additions so they are easier to review.
