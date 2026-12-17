@@ -1,5 +1,7 @@
 # KIM JONG NETWORK
 
+[JOIN OUR DISCORD](https://discord.gg/QGBdjPbrQT)
+
 the best thing ever
 
 ## Includes
