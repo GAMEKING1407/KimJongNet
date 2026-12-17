@@ -43,3 +43,7 @@ Thanks for wanting to help improve **KimJongNet**!
 * **Give Credit:** If you fork or host your own version of this project, please credit **GAMEKING1407/KimJongNet** and keep your changes open-source under the terms of the **AGPL-3.0 License**.
 
 * **Keep PRs Focused:** Submit separate pull requests for unrelated features or game additions so they are easier to review.
+
+<hr>
+
+one of the best ugb sites of all time
