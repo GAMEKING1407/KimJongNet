@@ -1,8 +1,7 @@
-## Summary
-<!-- Briefly describe what this Pull Request does (e.g., "Added Slope to games.json" or "Fixed music player volume slider"). -->
+## Summar
 
 ## Type of Change
-<!-- Put an `x` inside the box that applies: e.g., [x] -->
+<!--Put an x in that it applies-->
 - [ ] **New Game(s)** added to `active/json/games.json`
 - [ ] **New Feature** (browser, music, cloaking, AI, etc.)
 - [ ] **Bug Fix**
@@ -20,4 +19,3 @@
 - [ ] Followed the guidelines in `CONTRIBUTING.md` and respected the `AGPL-3.0` license.
 
 ## Screenshots (Optional)
-<!-- If you changed the UI or added a new feature, paste a screenshot or GIF here! -->

@@ -5,6 +5,9 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   get-daily-game:
     runs-on: ubuntu-latest
@@ -12,20 +15,49 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Pick today's game
+      - name: Pick an unplayed game
         id: picker
         run: |
-          DAYS=$(( $(date +%s) / 86400 ))
-          GAME=$(jq -r --argjson days "$DAYS" '.[$days % length].name' active/json/games.json)
-          
+          # Create picked.json if it doesn't exist yet
+          [ -f active/json/picked.json ] || echo "[]" > active/json/picked.json
+
+          # Filter games.json to exclude names already listed in picked.json
+          REMAINING=$(jq -c --slurpfile picked active/json/picked.json '
+            [ .[] | select(.name as $n | ($picked[0] | index($n)) | not) ]
+          ' active/json/games.json)
+
+          COUNT=$(echo "$REMAINING" | jq 'length')
+          if [ "$COUNT" -eq 0 ]; then
+            echo "All games have been picked!"
+            exit 0
+          fi
+
+          # Pick a random game from the remaining list
+          INDEX=$(( RANDOM % COUNT ))
+          GAME=$(echo "$REMAINING" | jq -r --argjson idx "$INDEX" '.[$idx].name')
+
+          # Record the picked game in picked.json (leaves games.json untouched)
+          jq --arg game "$GAME" '. + [$game]' active/json/picked.json > tmp.json && mv tmp.json active/json/picked.json
+
           echo "Today's game is: $GAME"
           echo "daily_game=$GAME" >> "$GITHUB_OUTPUT"
+          echo "has_game=true" >> "$GITHUB_OUTPUT"
 
       - name: Send to Discord
+        if: steps.picker.outputs.has_game == 'true'
         env:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GAME_NAME: ${{ steps.picker.outputs.daily_game }}
         run: |
           MESSAGE=$(printf "**DAILY GAME:**\n━━━━━━━━━━━━━━\n%s" "$GAME_NAME")
           PAYLOAD=$(jq -n --arg content "$MESSAGE" '{content: $content}')
-          curl -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$WEBHOOK_URL"
+          curl -f -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$WEBHOOK_URL"
+
+      - name: Save picked history
+        if: steps.picker.outputs.has_game == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add active/json/picked.json
+          git commit -m "Log picked game: ${{ steps.picker.outputs.daily_game }}"
+          git push
