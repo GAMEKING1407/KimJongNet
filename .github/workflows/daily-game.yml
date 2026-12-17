@@ -1,4 +1,4 @@
-name: Daily Game
+name: Daily Game Picker
 
 on:
   schedule:
@@ -21,6 +21,10 @@ jobs:
           echo "Today's game is: $GAME"
           echo "daily_game=$GAME" >> "$GITHUB_OUTPUT"
 
-      - name: Use the selected game
+      - name: Send to Discord
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GAME_NAME: ${{ steps.picker.outputs.daily_game }}
         run: |
-          echo "Selected game: ${{ steps.picker.outputs.daily_game }}"
+          PAYLOAD=$(jq -n --arg content "**TODAY'S GAME** $GAME_NAME" '{content: $content}')
+          curl -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$WEBHOOK_URL"
