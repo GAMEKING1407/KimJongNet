@@ -26,5 +26,6 @@ jobs:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GAME_NAME: ${{ steps.picker.outputs.daily_game }}
         run: |
-          PAYLOAD=$(jq -n --arg content "**TODAY'S GAME** $GAME_NAME" '{content: $content}')
+          MESSAGE=$(printf "**DAILY GAME:**\n━━━━━━━━━━━━━━\n%s" "$GAME_NAME")
+          PAYLOAD=$(jq -n --arg content "$MESSAGE" '{content: $content}')
           curl -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$WEBHOOK_URL"
