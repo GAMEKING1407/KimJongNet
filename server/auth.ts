@@ -90,7 +90,6 @@ authRouter.post("/login", async (req, res) => {
     Date.now() + maxAge
   );
 
-  
   res.setHeader("Set-Cookie", `session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${maxAge / 1000}`);
   res.json({ ok: true, username: user.username, data: JSON.parse(user.data_json) });
 });
