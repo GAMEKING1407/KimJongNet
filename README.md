@@ -26,7 +26,8 @@ PLEASE DON'T STEAL MY CODE
 
 I really worked hard on it-
 
-See the Licence bozos
+## License & Usage
+This project is licensed under the **AGPL-3.0 License**. You are free to fork and modify this code, provided you follow the license terms and keep any derivative projects open-source under the same license.
 
 ## CREDITS
 
