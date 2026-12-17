@@ -24,6 +24,8 @@ PLEASE DON'T STEAL MY CODE
 
 I really worked hard on it-
 
+See the Liscence bozos
+
 ## CREDITS
 
 music- [x8rr/music](https://github.com/x8rr/music)

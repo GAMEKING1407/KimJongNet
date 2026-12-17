@@ -365,6 +365,8 @@
     $("reset-cloak").addEventListener("click", () => {
       localStorage.removeItem(CLOAK_KEY);
 
+      let gamesLoaded = false;
+      let loadingGames = false;
       setCloak(defaultIcon, defaultTitle);
 
       updateSelected(null);
@@ -513,6 +515,9 @@
       }
     }
 
+      // Open tuff ahh games 
+      gamesLauncher.addEventListener("click", async (event) => {
+        event.stopPropagation();
     // Open games
     gamesLauncher.addEventListener("click", async (event) => {
       event.stopPropagation();
@@ -538,6 +543,10 @@
       }
     });
 
+      closeGames.addEventListener("click", (event) => {
+        event.stopPropagation();
+        closeGamesPanel();
+      });
     // Close games
     closeGames.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -548,6 +557,13 @@
       event.stopPropagation();
     });
 
+      document.addEventListener("click", (event) => {
+        if (
+          !overlay.contains(event.target) &&
+          !optionsBtn.contains(event.target)
+        ) {
+          closeMenu();
+        }
     // ------------------------------
     // OUTSIDE CLICK + ESCAPE
     // ------------------------------
