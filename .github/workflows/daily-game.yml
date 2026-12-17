@@ -16,7 +16,7 @@ jobs:
         id: picker
         run: |
           DAYS=$(( $(date +%s) / 86400 ))
-          GAME=$(jq -r --argjson days "$DAYS" '.[$days % length].name' active/Json/games.json)
+          GAME=$(jq -r --argjson days "$DAYS" '.[$days % length].name' active/json/games.json)
           
           echo "Today's game is: $GAME"
           echo "daily_game=$GAME" >> "$GITHUB_OUTPUT"
