@@ -26,7 +26,7 @@ PLEASE DON'T STEAL MY CODE
 
 I really worked hard on it-
 
-See the Liscence bozos
+See the Licence bozos
 
 ## CREDITS
 
