@@ -1,0 +1,28 @@
+name: Daily Game Picker
+
+on:
+  # Runs every day at 00:00 UTC
+  schedule:
+    - cron: '0 0 * * *'
+  # Lets you test it manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  get-daily-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Pick today's game
+        id: picker
+        run: |
+          DAYS=$(( $(date +%s) / 86400 ))
+          GAME=$(jq -r --argjson days "$DAYS" '.[$days % length].name' active/json/games.json)
+          
+          echo "Today's game is: $GAME"
+          echo "daily_game=$GAME" >> "$GITHUB_OUTPUT"
+
+      - name: Use the selected game
+        run: |
+          echo "Selected game: ${{ steps.picker.outputs.daily_game }}"
