@@ -8,12 +8,16 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-game-picker
+  cancel-in-progress: false
+
 jobs:
   get-daily-game:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Pick an unplayed game
         id: picker
@@ -38,8 +42,7 @@ jobs:
             exit 0
           fi
 
-          INDEX=$(( RANDOM % COUNT ))
-          GAME=$(echo "$REMAINING" | jq -r --argjson idx "$INDEX" '.[$idx].name')
+          GAME=$(echo "$REMAINING" | jq -r '.[].name' | shuf -n 1)
 
           jq --arg game "$GAME" '. + [$game]' active/json/picked.json > tmp.json && mv tmp.json active/json/picked.json
 
@@ -63,5 +66,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add active/json/picked.json
-          git commit -m "Log picked game: ${{ steps.picker.outputs.daily_game }}"
+          git commit -m "Log picked game: ${{ steps.picker.outputs.daily_game }} [skip ci]"
           git push
