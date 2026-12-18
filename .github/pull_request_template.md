@@ -10,7 +10,7 @@
 ## Checklist
 
 ### If Adding Games:
-- [ ] The game link loads the game directly (no broken links, paywalls, or intrusive wrappers).
+- [ ] The game link loads the game directly (No intrusive wrappers- just the game).
 - [ ] Valid JSON syntax in `active/json/games.json` (checked commas and brackets).
 - [ ] Tested the game inside KimJongNet to verify it plays properly.
 
@@ -19,3 +19,5 @@
 - [ ] Followed the guidelines in `CONTRIBUTING.md` and respected the `AGPL-3.0` license.
 
 ## Screenshots (Optional)
+
+<!--Add screenshots here-->
