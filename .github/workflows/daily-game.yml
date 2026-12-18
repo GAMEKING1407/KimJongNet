@@ -24,30 +24,41 @@ jobs:
         run: |
           [ -f active/json/picked.json ] || echo "[]" > active/json/picked.json
 
+          TOTAL=$(jq 'length' active/json/games.json)
+
+          if [ "$TOTAL" -eq 0 ]; then
+            echo "games.json is empty!"
+            exit 0
+          fi
+
           REMAINING=$(jq -c --slurpfile picked active/json/picked.json '
             [ .[] | select(.name as $n | ($picked[0] | index($n)) | not) ]
           ' active/json/games.json)
 
           COUNT=$(echo "$REMAINING" | jq 'length')
+          RESET_MSG="false"
 
           if [ "$COUNT" -eq 0 ]; then
             echo "All games have been picked! Resetting history..."
             echo "[]" > active/json/picked.json
             REMAINING=$(jq -c '.' active/json/games.json)
-            COUNT=$(echo "$REMAINING" | jq 'length')
+            COUNT=$TOTAL
+            RESET_MSG="true"
           fi
 
-          if [ "$COUNT" -eq 0 ]; then
-            echo "games.json is empty!"
-            exit 0
-          fi
+          INDEX=$(shuf -i 0-$((COUNT - 1)) -n 1)
+          GAME_NAME=$(echo "$REMAINING" | jq -r --argjson idx "$INDEX" '.[$idx].name')
+          GAME_URL=$(echo "$REMAINING" | jq -r --argjson idx "$INDEX" '.[$idx].url')
 
-          GAME=$(echo "$REMAINING" | jq -r '.[].name' | shuf -n 1)
+          jq --arg game "$GAME_NAME" '. + [$game]' active/json/picked.json > tmp.json && mv tmp.json active/json/picked.json
 
-          jq --arg game "$GAME" '. + [$game]' active/json/picked.json > tmp.json && mv tmp.json active/json/picked.json
+          PICKED_COUNT=$(jq 'length' active/json/picked.json)
 
-          echo "Today's game is: $GAME"
-          echo "daily_game=$GAME" >> "$GITHUB_OUTPUT"
+          echo "Today's game is: $GAME_NAME ($GAME_URL)"
+          echo "daily_game=$GAME_NAME" >> "$GITHUB_OUTPUT"
+          echo "daily_url=$GAME_URL" >> "$GITHUB_OUTPUT"
+          echo "progress=$PICKED_COUNT / $TOTAL" >> "$GITHUB_OUTPUT"
+          echo "was_reset=$RESET_MSG" >> "$GITHUB_OUTPUT"
           echo "has_game=true" >> "$GITHUB_OUTPUT"
 
       - name: Send to Discord
@@ -55,10 +66,40 @@ jobs:
         env:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GAME_NAME: ${{ steps.picker.outputs.daily_game }}
+          GAME_URL: ${{ steps.picker.outputs.daily_url }}
+          PROGRESS: ${{ steps.picker.outputs.progress }}
+          WAS_RESET: ${{ steps.picker.outputs.was_reset }}
         run: |
-          MESSAGE=$(printf "**DAILY GAME:**\n━━━━━━━━━━━━━━\n%s" "$GAME_NAME")
-          PAYLOAD=$(jq -n --arg content "$MESSAGE" '{content: $content}')
-          curl -f -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$WEBHOOK_URL"
+          FOOTER_TEXT="Kim Jong Network • Rotation: $PROGRESS"
+          if [ "$WAS_RESET" == "true" ]; then
+            FOOTER_TEXT="$FOOTER_TEXT (New Cycle Started!)"
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg title "$GAME_NAME" \
+            --arg url "$GAME_URL" \
+            --arg desc "Click the title above to jump straight in and play today's featured game!" \
+            --arg footer "$FOOTER_TEXT" \
+            --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{
+              embeds: [
+                {
+                  author: {
+                    name: "Daily Game"
+                  },
+                  title: $title,
+                  url: $url,
+                  description: $desc,
+                  color: 3066993,
+                  footer: {
+                    text: $footer
+                  },
+                  timestamp: $ts
+                }
+              ]
+            }')
+
+          curl -f --retry 3 -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$WEBHOOK_URL"
 
       - name: Save picked history
         if: steps.picker.outputs.has_game == 'true'
