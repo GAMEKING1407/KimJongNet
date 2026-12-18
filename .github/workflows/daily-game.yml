@@ -54,9 +54,8 @@ jobs:
 
           PICKED_COUNT=$(jq 'length' active/json/picked.json)
 
-          echo "Today's game is: $GAME_NAME ($GAME_URL)"
+          echo "Today's game is: $GAME_NAME"
           echo "daily_game=$GAME_NAME" >> "$GITHUB_OUTPUT"
-          echo "daily_url=$GAME_URL" >> "$GITHUB_OUTPUT"
           echo "progress=$PICKED_COUNT / $TOTAL" >> "$GITHUB_OUTPUT"
           echo "was_reset=$RESET_MSG" >> "$GITHUB_OUTPUT"
           echo "has_game=true" >> "$GITHUB_OUTPUT"
