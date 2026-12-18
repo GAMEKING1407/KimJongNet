@@ -2,7 +2,7 @@
 
 ## Type of Change
 <!--Put an x in that it applies-->
-- [ ] **New Game(s)** added to `active/json/games.json`
+- [x] **New Game(s)** added to `active/json/games.json`
 - [ ] **New Feature** (browser, music, cloaking, AI, etc.)
 - [ ] **Bug Fix**
 - [ ] **Documentation / Cleanup**
