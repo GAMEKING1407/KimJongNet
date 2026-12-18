@@ -6,11 +6,13 @@ the best thing ever
 
 ## Includes
 
-* music
+* **music**
 
-* A browser
+* **A browser**
 
-* games
+* **games**
+
+
 
 ## Requests
 
