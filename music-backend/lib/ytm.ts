@@ -969,6 +969,11 @@ function ytDlpAttempts(id: string): [string, string[]][] {
   ];
 }
 
+function ytDlpAuthArgs(): string[] {
+  const cookies = process.env.YT_DLP_COOKIES?.trim();
+  return cookies ? ["--cookies", cookies] : [];
+}
+
 function downloadWithYtDlp(id: string): Promise<string> {
   if (Date.now() < parkedUntil)
     return Promise.reject(
@@ -1008,6 +1013,7 @@ function downloadWithYtDlp(id: string): Promise<string> {
           YT_DLP_CACHE_DIR,
           "--no-warnings",
           "--quiet",
+          ...ytDlpAuthArgs(),
           ...extra,
         ]);
       } catch (e) {

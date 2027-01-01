@@ -3,4 +3,5 @@ node_modules/
 
 data/
 music-backend/data/
-music-backend/art-cachecookies.txt
+music-backend/art-cache
+cookies.txt

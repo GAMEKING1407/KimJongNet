@@ -37,6 +37,59 @@ test("a track kept in the store is pulled to disk instead of downloaded", async 
   }
 });
 
+test("downloads pass the configured cookie file to yt-dlp", async () => {
+  const id = "cookieArg01";
+  const log = path.join(dir, "yt-dlp-args.log");
+  const fake = path.join(dir, "fake-yt-dlp-cookies");
+  await fsp.writeFile(
+    fake,
+    `#!/bin/sh
+printf '%s\\n' "$@" > "$FAKE_YTDLP_ARGS"
+while [ $# -gt 0 ]; do
+  if [ "$1" = -o ]; then out=$2; shift 2; else shift; fi
+done
+printf audio > "$(echo "$out" | sed 's/%(ext)s/m4a/')"
+`,
+    { mode: 0o755 },
+  );
+  const previous = {
+    path: process.env.YT_DLP_PATH,
+    cookies: process.env.YT_DLP_COOKIES,
+    args: process.env.FAKE_YTDLP_ARGS,
+    instance: process.env.YTM_INVIDIOUS_INSTANCE,
+  };
+  process.env.YT_DLP_PATH = fake;
+  process.env.YT_DLP_COOKIES = "../cookies.txt";
+  process.env.FAKE_YTDLP_ARGS = log;
+  delete process.env.YTM_INVIDIOUS_INSTANCE;
+  const { get, putFile } = mod.ytmStore;
+  mod.ytmStore.get = async () => null;
+  mod.ytmStore.putFile = async () => {};
+  const file = path.join(mod.ytmCacheDir(), `${id}.m4a`);
+  try {
+    expect(await mod.ytmAudioFile(id)).toBe(file);
+    const args = (await fsp.readFile(log, "utf8")).trim().split("\n");
+    const cookiesIndex = args.indexOf("--cookies");
+    expect(args.slice(cookiesIndex, cookiesIndex + 2)).toEqual([
+      "--cookies",
+      "../cookies.txt",
+    ]);
+  } finally {
+    if (previous.path === undefined) delete process.env.YT_DLP_PATH;
+    else process.env.YT_DLP_PATH = previous.path;
+    if (previous.cookies === undefined) delete process.env.YT_DLP_COOKIES;
+    else process.env.YT_DLP_COOKIES = previous.cookies;
+    if (previous.args === undefined) delete process.env.FAKE_YTDLP_ARGS;
+    else process.env.FAKE_YTDLP_ARGS = previous.args;
+    if (previous.instance === undefined)
+      delete process.env.YTM_INVIDIOUS_INSTANCE;
+    else process.env.YTM_INVIDIOUS_INSTANCE = previous.instance;
+    mod.ytmStore.get = get;
+    mod.ytmStore.putFile = putFile;
+    await fsp.rm(file, { force: true });
+  }
+});
+
 test("with an Invidious instance set, downloads go through latest_version first, then the plugin", async () => {
   const id = "invidiousT1";
   const log = path.join(dir, "argv.log");
