@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
 
+data/
 music-backend/data/
 music-backend/art-cache

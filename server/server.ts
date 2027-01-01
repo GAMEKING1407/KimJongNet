@@ -72,7 +72,13 @@ app.use(
   }),
 );
 
-app.use(express.static(rootDir));
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(rootDir, "index.html"));
+});
+
+app.use("/active", express.static(path.join(rootDir, "active"), {
+  dotfiles: "deny",
+}));
 
 app.get("/active", (_req, res) => {
   res.redirect("/active/");

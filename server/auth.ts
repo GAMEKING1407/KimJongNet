@@ -1,7 +1,18 @@
 ﻿import { Database } from "bun:sqlite";
 import express from "express";
+import fs from "node:fs";
+import path from "node:path";
 
-const db = new Database("users.db", { create: true });
+const dataDir = process.env.USERS_DB_PATH
+  ? path.dirname(process.env.USERS_DB_PATH)
+  : path.resolve(import.meta.dirname, "..", "data");
+fs.mkdirSync(dataDir, { recursive: true });
+
+const dbPath = process.env.USERS_DB_PATH || path.join(dataDir, "users.db");
+const db = new Database(dbPath, { create: true });
+
+const secureCookie = process.env.NODE_ENV === "production" || process.env.RENDER === "true";
+const cookieAttributes = `HttpOnly; Path=/; SameSite=Lax${secureCookie ? "; Secure" : ""}`;
 
 db.run(`
   CREATE TABLE IF NOT EXISTS users (
@@ -67,7 +78,7 @@ authRouter.post("/register", async (req, res) => {
       Date.now() + maxAge
     );
 
-    res.setHeader("Set-Cookie", `session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${maxAge / 1000}`);
+    res.setHeader("Set-Cookie", `session=${token}; ${cookieAttributes}; Max-Age=${maxAge / 1000}`);
     res.json({ ok: true, username: username.trim() });
   } catch {
     res.status(409).json({ error: "Username already taken" });
@@ -90,7 +101,7 @@ authRouter.post("/login", async (req, res) => {
     Date.now() + maxAge
   );
 
-  res.setHeader("Set-Cookie", `session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${maxAge / 1000}`);
+  res.setHeader("Set-Cookie", `session=${token}; ${cookieAttributes}; Max-Age=${maxAge / 1000}`);
   res.json({ ok: true, username: user.username, data: JSON.parse(user.data_json) });
 });
 
@@ -109,6 +120,6 @@ authRouter.put("/sync", (req: any, res) => {
 authRouter.post("/logout", (req, res) => {
   const match = (req.headers.cookie || "").match(/(?:^|;\s*)session=([^;]+)/);
   if (match) db.query("DELETE FROM sessions WHERE token = ?").run(match[1]);
-  res.setHeader("Set-Cookie", "session=; HttpOnly; Path=/; Max-Age=0");
+  res.setHeader("Set-Cookie", `session=; ${cookieAttributes}; Max-Age=0`);
   res.json({ ok: true });
 });
