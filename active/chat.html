@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kim | Chat</title>
+    <meta name="theme-color" content="#171717" />
+    <meta name="description" content="Chat with friends and the KimJongNet community." />
+    <link rel="stylesheet" href="style/music.css" />
+    <link rel="stylesheet" href="style/chat.css" />
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+  </head>
+  <body>
+    <header class="chat-header">
+      <a class="chat-home" href="/active/" aria-label="Back to KimJongNet">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>KimJongNet</span>
+      </a>
+      <h1>Chat</h1>
+      <nav id="chatAccountMount" aria-label="Account"></nav>
+    </header>
+
+    <div id="chatAuthNotice" class="chat-auth-notice" hidden>
+      Sign in with your account to use the chat.
+    </div>
+
+    <main id="chatLayout" class="chat-layout">
+      <aside class="chat-sidebar">
+        <button id="mainRoomButton" class="chat-room-link active" type="button">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+          <span>Main chat</span>
+        </button>
+
+        <form id="friendRequestForm" class="friend-request-form">
+          <label for="friendUsername">Add a friend</label>
+          <div class="friend-request-row">
+            <input id="friendUsername" type="text" maxlength="64" placeholder="Username" required />
+            <button type="submit" aria-label="Send friend request">
+              <ion-icon name="person-add-outline"></ion-icon>
+            </button>
+          </div>
+        </form>
+
+        <p id="chatStatus" class="chat-status" role="status" aria-live="polite"></p>
+
+        <section class="chat-list-section">
+          <h2>Friend requests</h2>
+          <div id="incomingRequests" class="chat-list"></div>
+          <div id="outgoingRequests" class="chat-list"></div>
+        </section>
+
+        <section class="chat-list-section friends-section">
+          <h2>Friends</h2>
+          <div id="friendList" class="chat-list"></div>
+        </section>
+      </aside>
+
+      <section class="chat-conversation" aria-label="Conversation">
+        <div class="conversation-heading">
+          <div>
+            <h2 id="roomTitle">Public Server chat</h2>
+            <p id="roomSubtitle">Messages are visible to signed-in users.</p>
+          </div>
+        </div>
+        <div
+          id="messageList"
+          class="message-list"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions text"
+        ></div>
+        <form id="messageForm" class="message-form">
+          <input
+            id="messageInput"
+            type="text"
+            maxlength="1000"
+            placeholder="Write a message..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/active/account-ui.js"></script>
+    <script src="/active/chat.js"></script>
+  </body>
+</html>

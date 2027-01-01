@@ -4,6 +4,7 @@ import express from "express";
 import wisp from "wisp-server-node";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import { authRouter, attachUser } from "./auth.ts";
+import { chatRouter } from "./chat.ts";
 
 import fs from "node:fs";
 
@@ -55,6 +56,7 @@ app.use((req, _res, next) => {
 
 app.use(attachUser);
 app.use("/api/auth", authRouter);
+app.use("/api/chat", chatRouter);
 
 app.use(
   createProxyMiddleware({

@@ -9,7 +9,7 @@ const dataDir = process.env.USERS_DB_PATH
 fs.mkdirSync(dataDir, { recursive: true });
 
 const dbPath = process.env.USERS_DB_PATH || path.join(dataDir, "users.db");
-const db = new Database(dbPath, { create: true });
+export const db = new Database(dbPath, { create: true });
 
 const secureCookie = process.env.NODE_ENV === "production" || process.env.RENDER === "true";
 const cookieAttributes = `HttpOnly; Path=/; SameSite=Lax${secureCookie ? "; Secure" : ""}`;

@@ -8,6 +8,8 @@ the best thing ever
 
 * **music**
 
+* **chat**
+
 * **A browser**
 
 * **games**
