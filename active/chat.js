@@ -189,7 +189,7 @@ function setActiveRoomButton() {
 
 function openMainRoom() {
   currentRoom = { type: "main" };
-  roomTitle.textContent = "Public Server chat";
+  roomTitle.textContent = "Public Server btw";
   roomSubtitle.textContent = "Messages are visible to signed-in users.";
   setActiveRoomButton();
   loadMessages(true);
@@ -202,7 +202,7 @@ function openDirectMessage(friend) {
     username: friend.username,
   };
   roomTitle.textContent = `@${friend.username}`;
-  roomSubtitle.textContent = "Direct message";
+  roomSubtitle.textContent = "DM";
   setActiveRoomButton();
   loadMessages(true);
 }
